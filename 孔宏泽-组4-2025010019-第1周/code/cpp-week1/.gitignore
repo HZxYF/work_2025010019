@@ -1,0 +1,8 @@
+# 编译产物
+bin/
+*.exe
+*.o
+*.obj
+
+# 调试/编辑器
+.vscode/*.log

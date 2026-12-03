@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cppbuild",
+      "label": "build: g++ 编译当前文件",
+      "command": "C:/dev/w64devkit/bin/g++.exe",
+      "args": [
+        "-std=c++17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-fdiagnostics-color=always",
+        "${file}",
+        "-o",
+        "${fileDirname}\\${fileBasenameNoExtension}.exe"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "编译当前打开的 .cpp 文件，输出同名 .exe，带调试信息(-g)与全部警告"
+    },
+    {
+      "type": "cppbuild",
+      "label": "build: g++ 编译整个工程",
+      "command": "C:/dev/w64devkit/bin/g++.exe",
+      "args": [
+        "-std=c++17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-fdiagnostics-color=always",
+        "${workspaceFolder}\\*.cpp",
+        "-o",
+        "${workspaceFolder}\\app.exe"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": "build",
+      "detail": "把工作区所有 .cpp 一起编译为 app.exe"
+    }
+  ]
+}
