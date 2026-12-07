@@ -110,7 +110,7 @@ rm file1.txt                                      # 删除
 ls -l                                             # 确认只剩 file3.txt
 ```
 
-![文件管理操作](imgs/01-task1-fs.png)
+![文件管理操作](../imgs/01-task1-fs.png)
 
 *图 1：`touch` → `echo >` → `cp` → `mv` → `ls -l` → `rm` 完整流程，文件数从 2 个减到 1 个*
 
@@ -138,7 +138,7 @@ grep -rn TODO .          # 递归 + 显示行号
 grep -n  TODO note1.txt  # 只显示行号（单文件）
 ```
 
-![grep 递归搜索](imgs/02-task1-grep.png)
+![grep 递归搜索](../imgs/02-task1-grep.png)
 
 *图 2：`grep -rn` 同时命中根目录与子目录的文件，输出格式为 `文件:行号:内容`*
 
@@ -161,7 +161,7 @@ cowsay "ROS Week2 is ready"     # 实际运行
 which cowsay                    # 查看安装位置
 ```
 
-![apt 安装软件](imgs/03-task1-apt.png)
+![apt 安装软件](../imgs/03-task1-apt.png)
 
 *图 3：`apt install` 从清华源下载、解包、配置；`dpkg -l | grep cowsay` 显示 `ii cowsay 3.03+dfsg2-7`*
 
@@ -184,7 +184,7 @@ kill -9 $(pgrep -x sleep)         # 按进程名精确匹配后终止
 ps aux | grep sleep               # 确认已消失
 ```
 
-![进程查看与终止](imgs/04-task1-ps.png)
+![进程查看与终止](../imgs/04-task1-ps.png)
 
 *图 4：`ps aux | grep sleep` 找到 PID 36996，`kill -9` 后再次查看只剩 grep 自身，且 shell 提示 `[1]+ Killed`*
 
@@ -223,7 +223,7 @@ print("Hello, Python!")
 python3 hello.py
 ```
 
-![hello.py 运行结果](imgs/05-task2-hello.png)
+![hello.py 运行结果](../imgs/05-task2-hello.png)
 
 *图 5：`python3 hello.py` 输出 `Hello, Python!`*
 
@@ -253,13 +253,13 @@ print(f"{int1} + {int2} = {total}")
 
 运行第一组（输入 `2` 和 `3`）：
 
-![sum.py 第一组输入](imgs/06-task2-sum-2-3.png)
+![sum.py 第一组输入](../imgs/06-task2-sum-2-3.png)
 
 *图 6：输入 2 和 3，输出 `2 + 3 = 5`*
 
 运行第二组（输入 `-2` 和 `5`）：
 
-![sum.py 第二组输入](imgs/07-task2-sum-neg2-5.png)
+![sum.py 第二组输入](../imgs/07-task2-sum-neg2-5.png)
 
 *图 7：输入 -2 和 5，输出 `-2 + 5 = 3`（负数也能被 int() 正确解析）*
 
@@ -342,7 +342,7 @@ which roscore                              # /opt/ros/noetic/bin/roscore
 roscore
 ```
 
-![roscore 启动](imgs/08-task3-roscore.png)
+![roscore 启动](../imgs/08-task3-roscore.png)
 
 *图 8：roscore 启动输出 —— `started roscore at http://ubuntu-virtual-machine:11311/`、
 `ros_comm version 1.17.4`、`/rosdistro: noetic`、`started core service [/rosout]`*
@@ -364,7 +364,7 @@ rosnode list
 rosnode info /rosout
 ```
 
-![rosnode list](imgs/09-task3-rosnode.png)
+![rosnode list](../imgs/09-task3-rosnode.png)
 
 *图 9：`rosnode list` 只列出 `/rosout`（此时除核心节点外没有别的节点在跑）*
 
@@ -377,7 +377,7 @@ rosnode info /rosout
 env | grep ROS
 ```
 
-![ROS 环境变量](imgs/10-task3-env.png)
+![ROS 环境变量](../imgs/10-task3-env.png)
 
 *图 10：`env | grep ROS` 输出的全部 ROS 环境变量*
 
@@ -424,7 +424,7 @@ catkin_ws/
 | `src/` | 只有这里是你写的代码 | ✅ 必须备份 |
 | `build/` `devel/` | 编译产物，可随时重建 | ❌ 不必 |
 
-![catkin_make 编译](imgs/11-task4-catkin.png)
+![catkin_make 编译](../imgs/11-task4-catkin.png)
 
 *图 11：`catkin_make` 全量编译 —— 遍历到 1 个包 `beginner_tutorials`，
 `Configuring done` / `Generating done` 后执行 `make -j2`，完成返回提示符*
@@ -436,7 +436,7 @@ cd ~/catkin_ws/src
 catkin_create_pkg beginner_tutorials std_msgs rospy roscpp geometry_msgs
 ```
 
-![功能包创建](imgs/12-task4-package.png)
+![功能包创建](../imgs/12-task4-package.png)
 
 *图 12：`catkin_create_pkg` 生成 `beginner_tutorials` 目录，含
 `CMakeLists.txt`、`package.xml`、`include/`、`src/`*
@@ -458,7 +458,7 @@ cd beginner_tutorials/scripts
 chmod +x *.py
 ```
 
-![脚本目录与执行权限](imgs/13-task4-scripts.png)
+![脚本目录与执行权限](../imgs/13-task4-scripts.png)
 
 *图 13：四个 Python 节点位于 `scripts/`，权限为 `-rwxrwxr-x`（`+x` 后可执行）*
 
@@ -499,7 +499,7 @@ if __name__ == '__main__':
 rosrun beginner_tutorials hello_ros.py
 ```
 
-![HelloWorld 节点运行](imgs/14-task4-hello-ros.png)
+![HelloWorld 节点运行](../imgs/14-task4-hello-ros.png)
 
 *图 14：`rosrun` 输出三行 `[INFO]`，节点名 `/hello_ros`，ROS 版本 `noetic`*
 
@@ -548,7 +548,7 @@ if __name__ == '__main__':
         pass
 ```
 
-![talker 运行](imgs/15-task4-talker.png)
+![talker 运行](../imgs/15-task4-talker.png)
 
 *图 15：talker 以 10 Hz 持续打印 `hello world <时间戳>`*
 
@@ -595,7 +595,7 @@ if __name__ == '__main__':
     listener()
 ```
 
-![listener 运行](imgs/16-task4-listener.png)
+![listener 运行](../imgs/16-task4-listener.png)
 
 *图 16：listener 收到消息并打印 `I heard hello world ...`*
 
@@ -628,7 +628,7 @@ catkin_install_python(PROGRAMS
 )
 ```
 
-![CMakeLists.txt 新增部分](imgs/17-task4-cmakelists.png)
+![CMakeLists.txt 新增部分](../imgs/17-task4-cmakelists.png)
 
 *图 17：`tail -12 CMakeLists.txt` 显示追加的 `catkin_install_python` 段落*
 
@@ -641,7 +641,7 @@ Python 节点一并安装到 `install/` 空间，并**自动设置可执行权�
 rosrun rqt_graph rqt_graph
 ```
 
-![rqt_graph 通信关系](imgs/18-task4-rqtgraph.png)
+![rqt_graph 通信关系](../imgs/18-task4-rqtgraph.png)
 
 *图 18：rqt_graph 显示 `/talker_...` → `/chatter` → `/listener_...` 的连接关系*
 
@@ -679,7 +679,7 @@ rosrun turtlesim turtle_teleop_key
 
 在终端 3 按方向键：↑ 前进、↓ 后退、← 左转、→ 右转。
 
-![Turtlesim 键盘控制](imgs/19-task5-teleop.png)
+![Turtlesim 键盘控制](../imgs/19-task5-teleop.png)
 
 *图 19：左侧是 Turtlesim 仿真窗口（小乌龟已向前移动并留下轨迹），
 右侧终端显示 `Reading from keyboard` 和 `Use arrow keys to move the turtle. 'q' to quit.`*
@@ -717,7 +717,7 @@ rostopic list
 rostopic info /turtle1/cmd_vel
 ```
 
-![rostopic 话题查询](imgs/20-task5-topicinfo.png)
+![rostopic 话题查询](../imgs/20-task5-topicinfo.png)
 
 *图 20：`rostopic list | grep turtle` 与 `rostopic info /turtle1/cmd_vel` 的输出*
 
@@ -733,7 +733,7 @@ rostopic pub -r 2 /turtle1/cmd_vel geometry_msgs/Twist \
 '{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}'
 ```
 
-![rostopic pub 控制小乌龟](imgs/21-task5-pub.png)
+![rostopic pub 控制小乌龟](../imgs/21-task5-pub.png)
 
 *图 21：`bash /tmp/pub.sh` 执行上述命令，小乌龟沿直线前进并留下轨迹*
 
@@ -805,11 +805,11 @@ if __name__ == '__main__':
 rosrun beginner_tutorials draw_circle.py
 ```
 
-![画圆轨迹](imgs/22-task5-circle.png)
+![画圆轨迹](../imgs/22-task5-circle.png)
 
 *图 22：小乌龟沿圆形轨迹运动一周，形成一个完整的圆*
 
-![画圆时的节点日志](imgs/23-task5-circle-term.png)
+![画圆时的节点日志](../imgs/23-task5-circle-term.png)
 
 *图 23：终端显示节点日志 `开始画圆: linear.x=1.0 m/s, angular.z=1.0 rad/s, 半径=1.0 m`*
 
