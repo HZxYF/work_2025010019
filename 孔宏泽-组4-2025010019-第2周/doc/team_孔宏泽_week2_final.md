@@ -1,325 +1,224 @@
 # 第 2 周实习报告
 
-> **姓名：** 孔宏泽
-> **组号：** 组 4
-> **学号：** `2025010019`
-> **周次：** 第 2 周
-> **提交日期：** 2026 年 12 月 7 日（周一）
-> **实习方向：** 基于小车的定点巡检与拍照
->
-> **GitHub 仓库：** <https://github.com/HZxYF/work_2025010019>
->
-> 仓库内按周组织：`孔宏泽-组4-2025010019-第2周/` 下含 `code/`（源码）、
-> `doc/`（本文档）、`imgs/`（截图）三层。
+姓名：孔宏泽　　组号：组 4　　学号：2025010019　　周次：第 2 周
+
+提交日期：2026 年 12 月 7 日
+
+实习方向：基于小车的定点巡检与拍照
+
+GitHub 仓库：<https://github.com/HZxYF/work_2025010019>
+
+本文件夹里 code 放源码，doc 放这份报告，imgs 放截图。
 
 ---
 
-## 阅读说明
+## 开头先说清楚这周干了什么
 
-本周报告记录 **Linux 基础命令 → Python 编程 → ROS Noetic 安装 → catkin 工作空间 →
-发布/订阅通信 → Turtlesim 控制** 的完整过程，所有命令与输出均为实际操作截图。
+这周的任务是 Linux 命令、Python、装 ROS，然后用 ROS 控制小乌龟。我按任务书的顺序一条条做的：
 
-文中每个任务给出：**做了什么 → 关键命令 → 结果截图 → 原理说明 → 踩坑记录**。
+1. 练 Linux 基础命令（文件操作、grep、装软件、看进程）
+2. 写两个 Python 小程序
+3. 装 ROS Noetic 并验证
+4. 建 catkin 工作空间，写功能包，做一个发布者和一个订阅者
+5. 用三种方式控制 turtlesim 小乌龟
 
----
+附加题（多乌龟）我没做完，原因写在最后。
 
-## 目录
+环境是 Ubuntu 20.04.6 LTS，装在 VMware 虚拟机里，我给了 4G 内存、2 个 CPU 核、40G 硬盘。选虚拟机是因为装 ROS 要敲很多 apt，虚拟机出了问题拍快照回滚就行，不用怕把上周做的双系统弄坏。ROS 版本是 Noetic，ros_comm 1.17.4；Python 是系统自带的 3.8.10。
 
-- [一、本周任务与学习目标](#一本周任务与学习目标)
-- [二、实验环境](#二实验环境)
-- [三、任务一：Linux 基础命令](#三任务一linux-基础命令)
-- [四、任务二：Python 基础编程](#四任务二python-基础编程)
-- [五、任务三：ROS Noetic 安装与验证](#五任务三ros-noetic-安装与验证)
-- [六、任务四：catkin 工作空间与功能包](#六任务四catkin-工作空间与功能包)
-- [七、任务五：Turtlesim 小乌龟](#七任务五turtlesim-小乌龟)
-- [八、遇到的问题与解决方法](#八遇到的问题与解决方法)
-- [九、总结与下周计划](#九总结与下周计划)
-- [附录 A：命令速查](#附录-a命令速查)
+下面按任务顺序写，每一步我都留了命令，照着敲就能复现。
 
 ---
 
-## 一、本周任务与学习目标
+## 一、Linux 基础命令
 
-### 1.1 任务清单与完成情况
+### 1.1 建文件、复制、改名、删除
 
-| 任务 | 内容 | 要求提交 | 状态 |
-| :--- | :--- | :--- | :--- |
-| 任务 1 | Linux 基础命令 | 文件操作、`grep -rn`、apt 安装、ps/kill 截图 | ✅ 已完成 |
-| 任务 2 | Python 基础编程 | `hello.py`、`sum.py` 源码 + 两组运行截图 | ✅ 已完成 |
-| 任务 3 | ROS Noetic 安装验证 | `roscore`、`rosnode list`、环境变量截图 | ✅ 已完成 |
-| 任务 4 | catkin 工作空间与功能包 | 编译、功能包、HelloWorld、发布/订阅、`rqt_graph` | ✅ 已完成 |
-| 任务 5 | Turtlesim 小乌龟 | 键盘控制、`rostopic pub`、Python 画圆 | ✅ 已完成 |
-| 附加题 | 多乌龟 launch + rqt | 选做，不影响 1–5 验收 | ⬜ 未做（见 9.2 说明） |
+先在 home 下建个练习目录，把常用文件操作走一遍。
 
-### 1.2 学习目标对照
-
-| 目标 | 达成情况 |
-| :--- | :--- |
-| 掌握 Linux 基本命令 | 文件管理、权限、进程、软件安装全部实操 |
-| 完成 Python 环境搭建并运行程序 | `python3` 3.8.10，完成输入/输出/类型转换练习 |
-| 正确安装 ROS1 Noetic 并理解基础结构 | `ros-noetic-desktop-full` 1.17.4 安装成功 |
-| 完成工作空间与功能包创建，理解通信机制 | `catkin_ws` + `beginner_tutorials`，talker/listener 通信打通 |
-| 运行并控制 turtlesim，通过话题实现自动控制 | 键盘、终端 `rostopic pub`、Python 节点三种方式全部验证 |
-| 了解 launch、命名空间、话题重映射 | 理解概念并在 9.2 中说明未做附加题的原因 |
-
----
-
-## 二、实验环境
-
-### 2.1 系统与软件版本
-
-| 项目 | 版本 / 配置 |
-| :--- | :--- |
-| 操作系统 | Ubuntu 20.04.6 LTS（focal） |
-| 内核 | Linux 5.15.0-x-generic |
-| 运行方式 | VMware Workstation 虚拟机（4 GB 内存 / 2 vCPU / 40 GB 虚拟磁盘） |
-| Python | 3.8.10（系统自带） |
-| ROS | ROS Noetic，`ros_comm` 版本 1.17.4 |
-| ROS 安装包 | `ros-noetic-desktop-full`（含 turtlesim、rviz、rqt 全插件） |
-| 软件源 | 清华镜像（TUNA）`https://mirrors.tuna.tsinghua.edu.cn` |
-
-> 说明：第 1 周已在真机上装好 Ubuntu 20.04 双系统，本周的 ROS 练习在 VMware 虚拟机中
-> 完成（同为 Ubuntu 20.04.6 LTS）。选择虚拟机是因为 ROS 安装需要大量 `apt` 操作，
-> 虚拟机快照便于回滚，且不影响真机上的双系统环境。
-
-### 2.2 环境自检
-
-```bash
-lsb_release -a          # Ubuntu 20.04.6 LTS
-python3 --version       # Python 3.8.10
-rosversion -d           # noetic
 ```
-
-**验证点：** `rosversion -d` 输出 `noetic` 说明 ROS 环境变量已生效。
-
----
-
-## 三、任务一：Linux 基础命令
-
-### 3.1 文件管理：创建 / 复制 / 移动 / 删除
-
-```bash
 mkdir -p Week2/task1
 cd Week2/task1
-touch file1.txt                                   # 创建空文件
-echo "Linux file demo" > file1.txt                # 写入内容（覆盖）
-cp file1.txt file2.txt                            # 复制
-mv file2.txt file3.txt                            # 重命名
-ls -l                                             # 查看详情
-rm file1.txt                                      # 删除
-ls -l                                             # 确认只剩 file3.txt
+touch file1.txt
+echo "Linux file demo" > file1.txt
+cp file1.txt file2.txt
+mv file2.txt file3.txt
+ls -l
+rm file1.txt
+ls -l
 ```
 
-![文件管理操作](../imgs/01-task1-fs.png)
+`touch` 建空文件，`echo >` 往文件里写内容（会覆盖原有内容）。`cp` 是复制，`mv` 在同一目录下用就是改名。最后用 `ls -l` 看文件详情：权限、属主、大小、时间。
 
-*图 1：`touch` → `echo >` → `cp` → `mv` → `ls -l` → `rm` 完整流程，文件数从 2 个减到 1 个*
+![文件操作](../imgs/01-task1-fs.png)
 
-**命令含义：**
+从截图里能看到，`ls -l` 第一次列出 file1.txt 和 file3.txt 两个，`rm` 之后再列就只剩 file3.txt 了。
 
-| 命令 | 作用 |
-| :--- | :--- |
-| `touch` | 创建空文件（已存在则更新时间戳） |
-| `cp` | 复制文件 |
-| `mv` | 移动/重命名（同一目录下即重命名） |
-| `rm` | 删除文件（`rm -r` 删目录） |
-| `ls -l` | 详细列表：权限、链接数、属主、大小、时间 |
+### 1.2 grep 搜内容
 
-### 3.2 `grep -rn` 递归搜索
+`grep` 是在文件内容里找关键字。我建了两层目录来试递归搜索：
 
-构造两层目录，在其中搜索关键字 `TODO`：
-
-```bash
+```
 echo "TODO learn grep command" > note1.txt
 mkdir -p sub
 echo "TODO practice recursive search" > sub/note2.txt
 echo "nothing interesting here" > sub/note3.txt
 
-grep -rn TODO .          # 递归 + 显示行号
-grep -n  TODO note1.txt  # 只显示行号（单文件）
+grep -rn TODO .
+grep -n TODO note1.txt
 ```
 
-![grep 递归搜索](../imgs/02-task1-grep.png)
+![grep 搜索](../imgs/02-task1-grep.png)
 
-*图 2：`grep -rn` 同时命中根目录与子目录的文件，输出格式为 `文件:行号:内容`*
+`-r` 和 `-n` 的作用在截图里能直接对比出来：
 
-**`-r` 和 `-n` 的作用：**
+`-r` 是递归，所以 `sub/note2.txt` 也搜到了。如果不加 `-r`，子目录里的内容搜不到。
 
-| 选项 | 作用 | 截图中的体现 |
-| :--- | :--- | :--- |
-| `-r`（recursive） | **递归**搜索子目录 | `./sub/note2.txt` 被搜到了；没有 `-r` 时 `sub/` 里的内容搜不到 |
-| `-n`（line number） | 输出**行号** | 每条结果形如 `./note1.txt:1:TODO ...`，冒号中间的数字 `1` 就是行号 |
+`-n` 是显示行号。所以输出是 `./note1.txt:1:TODO learn grep command` 这种格式，冒号中间那个 `1` 就是行号。
 
-**对比说明：** 最后一行 `grep -n TODO note1.txt` 因为没有 `-r`，只搜了 `note1.txt`
-一个文件，所以输出里没有文件名前缀，只有 `1:TODO learn grep command`。
+最后一条 `grep -n TODO note1.txt` 因为只搜单个文件，输出里就没有文件名前缀了，直接是 `1:TODO ...`。
 
-### 3.3 用 apt 安装软件并验证
+### 1.3 用 apt 装软件
 
-```bash
-sudo apt install -y cowsay      # 安装
-dpkg -l | grep cowsay           # 验证是否装上
-cowsay "ROS Week2 is ready"     # 实际运行
-which cowsay                    # 查看安装位置
+装一个叫 cowsay 的软件（会在终端里画个说话的牛），验证方法是用 `dpkg -l` 查。
+
+```
+sudo apt install -y cowsay
+dpkg -l | grep cowsay
+cowsay "ROS Week2 is ready"
+which cowsay
 ```
 
-![apt 安装软件](../imgs/03-task1-apt.png)
+![apt 安装](../imgs/03-task1-apt.png)
 
-*图 3：`apt install` 从清华源下载、解包、配置；`dpkg -l | grep cowsay` 显示 `ii cowsay 3.03+dfsg2-7`*
+截图上半部分是 apt 从清华源下载、解包、配置的过程，中间 `dpkg -l | grep cowsay` 输出了一行，开头是 `ii`。
 
-**`dpkg -l` 输出的状态码含义：**
+`ii` 这两个字母要理解一下：第一个 `i` 表示"想装"，第二个 `i` 表示"已装好"。如果显示 `rc` 就是删了但配置还在，`un` 是没装。
 
-| 前缀 | 含义 |
-| :--- | :--- |
-| `ii` | 已安装（desired install / current installed） |
-| `rc` | 已删除但配置残留 |
-| `un` | 未安装 |
+最后 `cowsay` 真的画出一头牛，`which` 显示它装在 `/usr/games/cowsay`。
 
-`ii cowsay` 说明软件已正确安装。
+### 1.4 看进程和杀进程
 
-### 3.4 用 ps 查看进程并用 kill 终止
+开一个后台的长命令，用 ps 找到它，再用 kill 杀掉。
 
-```bash
-sleep 300 &                       # 后台启动一个长任务
-ps aux | grep sleep               # 找到它的 PID
-kill -9 $(pgrep -x sleep)         # 按进程名精确匹配后终止
-ps aux | grep sleep               # 确认已消失
+```
+sleep 300 &
+ps aux | grep sleep
+kill -9 $(pgrep -x sleep)
+ps aux | grep sleep
 ```
 
-![进程查看与终止](../imgs/04-task1-ps.png)
+![进程管理](../imgs/04-task1-ps.png)
 
-*图 4：`ps aux | grep sleep` 找到 PID 36996，`kill -9` 后再次查看只剩 grep 自身，且 shell 提示 `[1]+ Killed`*
+`sleep 300 &` 后面的 `&` 表示放后台跑，shell 会立刻返回一个 `[1] 36996`，这个数字就是进程号。
 
-**说明：**
+`ps aux` 列出所有进程，管道给 grep 过滤。要注意结果里总会多一行 `grep --color=auto sleep`，因为 grep 自己也是个进程。
 
-- `ps aux` 列出所有进程；管道给 `grep` 过滤出目标进程
-- `ps aux | grep xxx` 结果里会多出一行 `grep --color=auto xxx`，因为 grep 自己也是进程
-- `kill -9` 是发送 `SIGKILL`（强制终止，不可被捕获）；`kill -15`（默认）是 `SIGTERM`（可被程序处理）
-- 执行 `kill` 后 shell 输出的 `[1]+ Killed` 是作业控制提示，说明后台作业已结束
+`kill -9` 的 `-9` 是发 SIGKILL，强制结束，程序没法拒绝。不加数字就是 SIGTERM，程序可以先做点收尾再退。
+
+杀掉以后 shell 会提示 `[1]+ Killed`，这是作业控制的消息，说明后台那个任务没了。再 `ps aux | grep sleep` 就只剩 grep 自己那一行。
 
 ---
 
-## 四、任务二：Python 基础编程
+## 二、Python 小练习
 
-### 4.1 目录结构
+### 2.1 输出一句话
 
-```
-Week2/task2/
-├── hello.py
-└── sum.py
-```
-
-### 4.2 `hello.py`：输出问候语
+新建 `hello.py`：
 
 ```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""任务 2-1：输出问候语"""
 
 print("Hello, Python!")
 ```
 
-运行：
+跑 `python3 hello.py`：
 
-```bash
-python3 hello.py
-```
+![hello.py](../imgs/05-task2-hello.png)
 
-![hello.py 运行结果](../imgs/05-task2-hello.png)
+### 2.2 两个整数求和
 
-*图 5：`python3 hello.py` 输出 `Hello, Python!`*
-
-### 4.3 `sum.py`：读取两个整数并求和
+新建 `sum.py`。这里要注意 `input()` 拿到的是字符串，直接相加会拼成字符串，所以必须用 `int()` 转一下。
 
 ```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""任务 2-2：读取两个整数并求它们的和"""
 
-# 第一次输入（input() 返回字符串）
 num1 = input("Enter first integer: ")
-# 用 int() 把字符串转换成整数
 int1 = int(num1)
 
-# 第二次输入
 num2 = input("Enter second integer: ")
 int2 = int(num2)
 
-# 计算并输出
 total = int1 + int2
 print(f"{int1} + {int2} = {total}")
 ```
 
-**为什么要 `int()`：** `input()` 的返回值**永远是字符串**。若不转换，
-`"2" + "3"` 会得到 `"23"`（字符串拼接）而不是 `5`。
+第一次运行，输入 2 和 3：
 
-运行第一组（输入 `2` 和 `3`）：
+![求和 2 和 3](../imgs/06-task2-sum-2-3.png)
 
-![sum.py 第一组输入](../imgs/06-task2-sum-2-3.png)
+第二次运行，输入 -2 和 5：
 
-*图 6：输入 2 和 3，输出 `2 + 3 = 5`*
+![求和 -2 和 5](../imgs/07-task2-sum-neg2-5.png)
 
-运行第二组（输入 `-2` 和 `5`）：
+两组输入输出的实际结果如下，和任务书预期一致：
 
-![sum.py 第二组输入](../imgs/07-task2-sum-neg2-5.png)
+- 第一次：输入 2、3，输出 `2 + 3 = 5`
+- 第二次：输入 -2、5，输出 `-2 + 5 = 3`
 
-*图 7：输入 -2 和 5，输出 `-2 + 5 = 3`（负数也能被 int() 正确解析）*
-
-### 4.4 两组输入输出记录（对照任务书要求）
-
-| 次数 | 第一个输入 | 第二个输入 | 实际输出 |
-| :---: | ---: | ---: | :--- |
-| 第一次 | `2` | `3` | `2 + 3 = 5` |
-| 第二次 | `-2` | `5` | `-2 + 5 = 3` |
-
-两组结果与任务书预期完全一致。
+顺带记一下为什么字符串相加会出错：如果不写 `int()`，`"2" + "3"` 得到的是 `"23"`，不是 5。负数也没问题，`int("-2")` 能正确解析成 -2。
 
 ---
 
-## 五、任务三：ROS Noetic 安装与验证
+## 三、装 ROS Noetic
 
-### 5.1 安装步骤
+### 3.1 安装步骤
 
-ROS Noetic 只支持 Ubuntu 20.04（focal）。安装分五步：
+ROS Noetic 只支持 Ubuntu 20.04，版本对不上装不了。我按下面五步做的。
 
-**① 切换 apt 源到国内镜像**（加速）
+第一步，把 apt 源换成清华镜像，不然下载会很慢：
 
-```bash
+```
 sudo sed -i 's|http://archive.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list
 sudo sed -i 's|http://security.ubuntu.com|https://mirrors.tuna.tsinghua.edu.cn|g' /etc/apt/sources.list
 sudo apt update
 ```
 
-**② 安装基础依赖**
+第二步，装几个基础工具：
 
-```bash
+```
 sudo apt install -y curl gnupg2 lsb-release ca-certificates
 ```
 
-**③ 添加 ROS 软件源**
+第三步，加 ROS 的软件源：
 
-```bash
+```
 echo "deb http://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu focal main" \
   | sudo tee /etc/apt/sources.list.d/ros-latest.list
 ```
 
-**④ 导入 ROS GPG 公钥**
+第四步，导入 ROS 的公钥。这一步我一开始没做对，后面第七节专门写。
 
-```bash
-curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
-  -o /tmp/ros-key.gpg
+`curl` 把公钥下载下来，注意要下成二进制格式放进 `/usr/share/keyrings/`：
+
+```
+curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /tmp/ros-key.gpg
 sudo cp /tmp/ros-key.gpg /usr/share/keyrings/ros-archive-keyring.gpg
 ```
 
-并把软件源改成带 `signed-by` 的写法（**这一步是关键，见 8.1**）：
+然后把软件源改成带 `signed-by` 的写法，让它知道用哪个公钥来验：
 
-```bash
+```
 echo "deb [signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
 http://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu focal main" \
   | sudo tee /etc/apt/sources.list.d/ros-latest.list
 ```
 
-**⑤ 安装并初始化**
+第五步，正式安装，装完初始化 rosdep、配环境变量：
 
-```bash
+```
 sudo apt update
 sudo apt install -y ros-noetic-desktop-full
 sudo rosdep init
@@ -328,161 +227,128 @@ echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 ```
 
-**⑥ 验证安装成功**
+装完可以这样确认装上了：
 
-```bash
-apt-cache policy ros-noetic-desktop-full   # 能看到 Candidate 版本
-ls /opt/ros/                               # 输出 noetic
-which roscore                              # /opt/ros/noetic/bin/roscore
+```
+apt-cache policy ros-noetic-desktop-full
+ls /opt/ros/
+which roscore
 ```
 
-### 5.2 启动 roscore
+能看到候选版本号、`/opt/ros/` 下面有 `noetic`、`which roscore` 指向 `/opt/ros/noetic/bin/roscore`，就说明装好了。
 
-```bash
+### 3.2 启动 roscore
+
+```
 roscore
 ```
 
-![roscore 启动](../imgs/08-task3-roscore.png)
+![roscore](../imgs/08-task3-roscore.png)
 
-*图 8：roscore 启动输出 —— `started roscore at http://ubuntu-virtual-machine:11311/`、
-`ros_comm version 1.17.4`、`/rosdistro: noetic`、`started core service [/rosout]`*
+启动成功的话能看到 `started roscore at http://ubuntu-virtual-machine:11311/`，还有 `ros_comm version 1.17.4`、`/rosdistro: noetic`，最后一行是 `started core service [/rosout]`。
 
-**roscore 做了什么：** 它同时启动三个东西——
+`roscore` 其实一次启动了三样东西：ROS Master（负责节点注册和互相查找，占 11311 端口）、参数服务器（存全局参数）、还有 rosout（专门收集日志的节点）。
 
-| 组件 | 作用 | 端口/标识 |
-| :--- | :--- | :--- |
-| ROS Master | 节点注册与查找（"通讯录"） | 11311 |
-| ROS Parameter Server | 全局参数存储 | 挂在 Master 上 |
-| rosout 日志节点 | 收集所有节点的日志 | `/rosout` 话题 |
+所以顺序很重要，任何节点都得等 roscore 起来才能跑，不然会报连不上 master。
 
-**任何节点运行前都必须先有 roscore**，否则会报 `Unable to communicate with master`。
+### 3.3 看节点列表
 
-### 5.3 查看节点列表
-
-```bash
+```
 rosnode list
 rosnode info /rosout
 ```
 
-![rosnode list](../imgs/09-task3-rosnode.png)
+![rosnode](../imgs/09-task3-rosnode.png)
 
-*图 9：`rosnode list` 只列出 `/rosout`（此时除核心节点外没有别的节点在跑）*
+刚启动 roscore 的时候，`rosnode list` 只有一个 `/rosout`，因为除了核心节点没别的在跑。
 
-**说明：** 刚启动 roscore 时只有 `/rosout` 一个节点。`rosnode list` 是从 Master
-查询"当前注册的节点"，所以它必须能连上 Master。
+### 3.4 看环境变量
 
-### 5.4 ROS 环境变量
-
-```bash
+```
 env | grep ROS
 ```
 
-![ROS 环境变量](../imgs/10-task3-env.png)
+![环境变量](../imgs/10-task3-env.png)
 
-*图 10：`env | grep ROS` 输出的全部 ROS 环境变量*
+截图里有一串 ROS 开头的变量，几个主要的含义：
 
-| 变量 | 值 | 含义 |
-| :--- | :--- | :--- |
-| `ROS_VERSION` | `1` | ROS 1（区别于 ROS 2） |
-| `ROS_DISTRO` | `noetic` | 发行版代号 |
-| `ROS_PYTHON_VERSION` | `3` | 使用 Python 3 |
-| `ROS_ROOT` | `/opt/ros/noetic/share/ros` | ROS 核心包路径 |
-| `ROS_PACKAGE_PATH` | `/opt/ros/noetic/share` | 功能包搜索路径（`rosrun` 靠它找包） |
-| `ROS_MASTER_URI` | `http://localhost:11311` | Master 地址 |
-| `ROS_ETC_DIR` | `/opt/ros/noetic/etc/ros` | 配置文件目录 |
+`ROS_VERSION` 是 1，表示 ROS 1（ROS 2 是另一个体系）。
 
-**为什么需要 `source setup.bash`：** 它把这些变量注入当前 shell。
-不开新终端时可以手动 `source /opt/ros/noetic/setup.bash`；
-写进 `~/.bashrc` 则每次开终端自动生效。
+`ROS_DISTRO` 是 noetic，发行版代号。
+
+`ROS_PYTHON_VERSION` 是 3。
+
+`ROS_PACKAGE_PATH` 是 `/opt/ros/noetic/share`，`rosrun` 找包就是靠它。这个变量后面还会用到，因为建了自己的工作空间之后必须把它加进去。
+
+`ROS_MASTER_URI` 是 `http://localhost:11311`，指向 master 的地址。
+
+`source setup.bash` 干的事其实就是把上面这些变量塞进当前终端。所以开新终端不 source 的话，ros 命令一个都用不了。
 
 ---
 
-## 六、任务四：catkin 工作空间与功能包
+## 四、catkin 工作空间和功能包
 
-### 6.1 工作空间的四层结构
+### 4.1 建工作空间并编译
 
-```bash
+catkin 工作空间有固定结构，`src` 放源码，`build` 放编译中间文件，`devel` 放编译产出的环境脚本，`install` 是装到系统里用的（平时不怎么用）。
+
+```
 mkdir -p ~/catkin_ws/src
 cd ~/catkin_ws/src
-catkin_init_workspace     # 在 src 下生成 CMakeLists.txt 软链接
+catkin_init_workspace
 cd ~/catkin_ws
-catkin_make               # 编译，生成 build/ 与 devel/
+catkin_make
 ```
 
-catkin 工作空间的标准结构：
+![catkin_make](../imgs/11-task4-catkin.png)
+
+截图里能看到它遍历到了 `beginner_tutorials` 这个包，然后 `Configuring done`、`Generating done`，再跑 `make -j2`，最后回到提示符。
+
+`src` 以外的那三个目录都是编译生成的，删了重新 `catkin_make` 就回来了，所以不用备份。
+
+### 4.2 建功能包
 
 ```
-catkin_ws/
-├── src/          # 源码空间：你写的功能包放这里
-├── build/        # 编译空间：CMake 缓存与中间文件
-├── devel/        # 开发空间：setup.bash、可执行文件、环境变量脚本
-└── install/      # 安装空间：install 后才生成
-```
-
-| 目录 | 作用 | 是否需要提交/备份 |
-| :--- | :--- | :--- |
-| `src/` | 只有这里是你写的代码 | ✅ 必须备份 |
-| `build/` `devel/` | 编译产物，可随时重建 | ❌ 不必 |
-
-![catkin_make 编译](../imgs/11-task4-catkin.png)
-
-*图 11：`catkin_make` 全量编译 —— 遍历到 1 个包 `beginner_tutorials`，
-`Configuring done` / `Generating done` 后执行 `make -j2`，完成返回提示符*
-
-### 6.2 创建功能包
-
-```bash
 cd ~/catkin_ws/src
 catkin_create_pkg beginner_tutorials std_msgs rospy roscpp geometry_msgs
 ```
 
-![功能包创建](../imgs/12-task4-package.png)
+![创建功能包](../imgs/12-task4-package.png)
 
-*图 12：`catkin_create_pkg` 生成 `beginner_tutorials` 目录，含
-`CMakeLists.txt`、`package.xml`、`include/`、`src/`*
+这条命令会生成一个 `beginner_tutorials` 目录，里面有 `CMakeLists.txt`、`package.xml`、`include/`、`src/`。
 
-**依赖说明：**
+后面跟着的那几个是依赖。`rospy` 是 Python 的客户端库，这周写的节点全用它；`roscpp` 是 C++ 的，这周没用但先留着；`std_msgs` 提供 `String` 这种标准消息；`geometry_msgs` 提供速度、位姿这类几何消息。
 
-| 依赖 | 用途 |
-| :--- | :--- |
-| `rospy` | Python 客户端库（本周所有节点都用它） |
-| `roscpp` | C++ 客户端库（本周未用，但保留以便后续扩展） |
-| `std_msgs` | 标准消息类型，如 `String` |
-| `geometry_msgs` | 几何消息类型，如 `Twist`（速度）、`Pose` |
+`include/` 和 `src/` 是给 C++ 用的，Python 节点要自己建个 `scripts` 目录放：
 
-**`include/` 与 `src/` 是给 C++ 用的**；Python 节点放在自建的 `scripts/` 目录。
-
-```bash
+```
 mkdir -p beginner_tutorials/scripts
 cd beginner_tutorials/scripts
 chmod +x *.py
 ```
 
-![脚本目录与执行权限](../imgs/13-task4-scripts.png)
+![脚本目录](../imgs/13-task4-scripts.png)
 
-*图 13：四个 Python 节点位于 `scripts/`，权限为 `-rwxrwxr-x`（`+x` 后可执行）*
+截图里四个 py 文件前面显示 `-rwxrwxr-x`，`x` 就说明可执行了。这一步漏了后面 `rosrun` 会直接报权限错误。
 
-### 6.3 HelloWorld 节点
+### 4.3 第一个节点
 
 `scripts/hello_ros.py`：
 
 ```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""任务 4.3：HelloWorld 节点（Python）"""
 
 import rospy
 
 
 def main():
-    # 初始化节点，节点名为 hello_ros
     rospy.init_node('hello_ros')
 
     rospy.loginfo("Hello, ROS!")
     rospy.loginfo("节点名称: %s", rospy.get_name())
     rospy.loginfo("ROS 版本: %s", rospy.get_param('/rosdistro', 'noetic'))
 
-    # 等待 Ctrl+C 或 rospy.signal_shutdown()
     rospy.spin()
 
 
@@ -493,47 +359,38 @@ if __name__ == '__main__':
         pass
 ```
 
-运行：
+跑起来：
 
-```bash
+```
 rosrun beginner_tutorials hello_ros.py
 ```
 
-![HelloWorld 节点运行](../imgs/14-task4-hello-ros.png)
+![hello_ros 运行](../imgs/14-task4-hello-ros.png)
 
-*图 14：`rosrun` 输出三行 `[INFO]`，节点名 `/hello_ros`，ROS 版本 `noetic`*
+输出三行 INFO，节点名是 `/hello_ros`。
 
-**`rospy.loginfo` 的特点：** 一条日志同时去三个地方——
+这里有个点要注意：`rospy.loginfo` 打印的内容会同时去三个地方。一是终端，二是 `~/.ros/log` 下面的日志文件，三是 `/rosout` 这个话题。所以别人用 `rostopic echo /rosout` 也能收到你打的东西。
 
-1. **终端**（带时间戳和日志级别）
-2. **日志文件** `~/.ros/log/<日期>-<时间>-<主机名>-<PID>/rosout.log`
-3. **`/rosout` 话题**（可以 `rostopic echo /rosout` 收到，rqt_console 也靠它）
+最后的 `rospy.spin()` 必须写，它让程序停在这里等回调或者 Ctrl+C。不写的话函数跑完脚本就退出了，节点立刻就没了。
 
-`rospy.spin()` 的作用是**阻塞等待回调/Ctrl+C**，否则脚本会立刻退出、节点消失。
-
-### 6.4 发布者 talker
+### 4.4 发布者
 
 `scripts/talker.py`：
 
 ```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""任务 4.4：发布者 talker —— 向 /chatter 话题以 10 Hz 发布字符串"""
 
 import rospy
 from std_msgs.msg import String
 
 
 def talker():
-    # queue_size=10：订阅者处理不过来时最多缓存 10 条，超出则丢弃最旧的
     pub = rospy.Publisher('chatter', String, queue_size=10)
-
-    # anonymous=True 给节点名加随机后缀，允许同时运行多个同名节点
     rospy.init_node('talker', anonymous=True)
 
-    rate = rospy.Rate(10)     # 10 Hz
+    rate = rospy.Rate(10)
 
-    # 收到 Ctrl+C 后 is_shutdown() 返回 True
     while not rospy.is_shutdown():
         hello_str = "hello world %s" % rospy.get_time()
         rospy.loginfo(hello_str)
@@ -548,46 +405,35 @@ if __name__ == '__main__':
         pass
 ```
 
-![talker 运行](../imgs/15-task4-talker.png)
+![talker](../imgs/15-task4-talker.png)
 
-*图 15：talker 以 10 Hz 持续打印 `hello world <时间戳>`*
+跑起来就是每 0.1 秒打一行 `hello world 时间戳`，刷得挺快。
 
-**关键点：**
+几个参数说一下。`Publisher('chatter', String, queue_size=10)` 意思是往 `chatter` 这个话题发 `std_msgs/String` 类型的消息，`queue_size=10` 是说如果订阅者处理不过来，最多帮它存 10 条，超出的旧的就被丢掉。
 
-| 内容 | 说明 |
-| :--- | :--- |
-| `rospy.Publisher('chatter', String, queue_size=10)` | 话题名 `chatter`，消息类型 `std_msgs/String`，发送队列 10 |
-| `queue_size` 的含义 | 订阅者处理不过来时，**最多缓存 10 条**，超出的旧消息被丢弃 |
-| `rospy.init_node` 必须在 Publisher 之后/之前？ | 惯例写在 Publisher 之后、循环之前；必须在任何通信操作前调用 |
-| `rospy.Rate(10)` + `rate.sleep()` | 控制循环频率 10 Hz（约每 100 ms 一次） |
-| `rospy.is_shutdown()` | 与 Ctrl+C 的关系：**按 Ctrl+C → 触发 shutdown → 循环条件变 False → 退出** |
-| `rospy.loginfo` | 同时输出到终端、`~/.ros/log` 日志文件、`/rosout` 话题 |
+`rospy.Rate(10)` 配 `rate.sleep()` 是一对，控制循环一秒转 10 次。
 
-### 6.5 订阅者 listener
+`rospy.is_shutdown()` 和 Ctrl+C 的关系：按了 Ctrl+C，ROS 会触发 shutdown，这个函数就返回 True，while 循环退出，程序结束。
+
+### 4.5 订阅者
 
 `scripts/listener.py`：
 
 ```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""任务 4.4：订阅者 listener —— 订阅 /chatter 并打印收到的消息"""
 
 import rospy
 from std_msgs.msg import String
 
 
 def callback(data):
-    # 回调函数：每收到一条消息就被调用一次
     rospy.loginfo(rospy.get_caller_id() + "I heard %s", data.data)
 
 
 def listener():
     rospy.init_node('listener', anonymous=True)
-
-    # 订阅 chatter 话题，消息类型 String，收到后交给 callback 处理
     rospy.Subscriber("chatter", String, callback)
-
-    # rospy.spin() 让程序保持运行，等待回调，直到 Ctrl+C
     rospy.spin()
 
 
@@ -595,28 +441,25 @@ if __name__ == '__main__':
     listener()
 ```
 
-![listener 运行](../imgs/16-task4-listener.png)
+![listener](../imgs/16-task4-listener.png)
 
-*图 16：listener 收到消息并打印 `I heard hello world ...`*
+订阅是回调形式的，每来一条消息就调一次 `callback`。所以最后的 `rospy.spin()` 更不能省，不写的话 `listener()` 执行完直接退出，永远收不到消息。
 
-**`rospy.spin()` 在这里为什么必须：** 订阅是**回调驱动**的。没有 `spin()`，
-`listener()` 函数执行完就直接退出，节点关闭，永远收不到消息。
+### 4.6 三个终端一起跑
 
-### 6.6 三个终端联动
+要开三个终端，顺序不能乱：
 
-运行顺序（缺一不可）：
+终端一敲 `roscore`。
 
-| 终端 | 命令 | 作用 |
-| :---: | :--- | :--- |
-| 1 | `roscore` | Master + 参数服务器 + rosout |
-| 2 | `rosrun beginner_tutorials talker.py` | 发布者 |
-| 3 | `rosrun beginner_tutorials listener.py` | 订阅者 |
+终端二敲 `rosrun beginner_tutorials talker.py`。
 
-数据流：`talker` →（发布）→ `/chatter` →（订阅）→ `listener`
+终端三敲 `rosrun beginner_tutorials listener.py`。
 
-### 6.7 CMakeLists.txt 补充 `catkin_install_python`
+数据就是这么走的：talker 往 `/chatter` 发，listener 从 `/chatter` 收。两边谁也不认识谁，中间靠 master 牵线。
 
-在 `beginner_tutorials/CMakeLists.txt` **末尾**追加：
+### 4.7 补 CMakeLists.txt
+
+在 `beginner_tutorials/CMakeLists.txt` 最后加一段：
 
 ```cmake
 catkin_install_python(PROGRAMS
@@ -628,141 +471,94 @@ catkin_install_python(PROGRAMS
 )
 ```
 
-![CMakeLists.txt 新增部分](../imgs/17-task4-cmakelists.png)
+![CMakeLists 补充](../imgs/17-task4-cmakelists.png)
 
-*图 17：`tail -12 CMakeLists.txt` 显示追加的 `catkin_install_python` 段落*
+这一行的作用是：以后用 `catkin_make install` 装这个包的时候，把 scripts 下面这几个 py 一起装上，而且会自动给执行权限，省得部署的时候忘了 chmod。
 
-**这一行的作用：** 用 `catkin_make install` 安装功能包时，把 `scripts/` 下的
-Python 节点一并安装到 `install/` 空间，并**自动设置可执行权限**，避免部署时忘记 `chmod +x`。
+### 4.8 用 rqt_graph 看关系
 
-### 6.8 rqt_graph 查看通信关系
-
-```bash
+```
 rosrun rqt_graph rqt_graph
 ```
 
-![rqt_graph 通信关系](../imgs/18-task4-rqtgraph.png)
+![rqt_graph](../imgs/18-task4-rqtgraph.png)
 
-*图 18：rqt_graph 显示 `/talker_...` → `/chatter` → `/listener_...` 的连接关系*
+图上就是 talker 指向 `/chatter`，`/chatter` 再指向 listener，一眼就能看出谁在发谁在收。
 
-**注意节点名带一串数字后缀**（如 `/talker_37469_1796608458384`）：这是
-`anonymous=True` 造成的，它会在节点名后追加 `<PID>_<时间戳>`，使得**可以同时运行多个
-同名节点而互不冲突**。
+节点名后面带了一串数字，像 `/talker_37469_1796608458384`。这是 `anonymous=True` 造成的，它会自动在节点名后面加进程号和时间戳。加了之后就可以同时开好几个同名节点互不冲突。
 
-### 6.9 关于 `anonymous=True` 的验证（任务书要求的一句话说明）
+### 4.9 关于 anonymous=True 的那句话
 
-**问题：** 删掉 listener 里的 `anonymous=True` 后再开第二个 listener，第一个会怎样？
+任务书问：把 listener 里的 `anonymous=True` 删掉，再开第二个 listener，第一个会怎么样？
 
-**答：** 第一个 listener 会被**踢下线并退出**。
+答案是第一个会被踢下线，直接退出。
 
-原因是 ROS 要求**节点名全局唯一**。第二个 listener 以同名 `/listener` 向 Master 注册时，
-Master 会先注销原来那个同名节点，第一个 listener 节点随即被关闭（终端会打印
-`shutdown request` 类似信息）。加上 `anonymous=True` 后节点名各不相同，
-多个 listener 才能共存、各自独立收到消息。
+原因是 ROS 要求节点名全局唯一。第二个 listener 用同一个名字 `/listener` 去 master 注册的时候，master 会把原来那个同名的先注销掉，第一个 listener 收到关闭指令就结束了。加上 `anonymous=True` 之后两个节点名字不一样，才能一起活着。
 
 ---
 
-## 七、任务五：Turtlesim 小乌龟
+## 五、Turtlesim 小乌龟
 
-### 7.1 键盘控制
+### 5.1 键盘控制
 
-```bash
-# 终端 1
-roscore
-
-# 终端 2
-rosrun turtlesim turtlesim_node
-
-# 终端 3（保持此终端为焦点）
-rosrun turtlesim turtle_teleop_key
+```
+终端一：roscore
+终端二：rosrun turtlesim turtlesim_node
+终端三：rosrun turtlesim turtle_teleop_key
 ```
 
-在终端 3 按方向键：↑ 前进、↓ 后退、← 左转、→ 右转。
+![键盘控制](../imgs/19-task5-teleop.png)
 
-![Turtlesim 键盘控制](../imgs/19-task5-teleop.png)
+左边是仿真窗口，小乌龟已经往前跑了一段留下一条线。右边终端显示 `Reading from keyboard`，还有一行提示 `Use arrow keys to move the turtle. 'q' to quit.`。
 
-*图 19：左侧是 Turtlesim 仿真窗口（小乌龟已向前移动并留下轨迹），
-右侧终端显示 `Reading from keyboard` 和 `Use arrow keys to move the turtle. 'q' to quit.`*
+方向键对应的是：上箭头往前走，下箭头往后退，左右箭头是转向。
 
-**注意：`turtle_teleop_key` 只能接收"当前焦点窗口"的按键**。
-如果点了别的窗口，方向键就没反应——这是最常见的"键盘控制失灵"原因。
+这里有个坑我踩了：`turtle_teleop_key` 只认当前有焦点的窗口。如果焦点跑到别的地方（比如鼠标点了仿真窗口），方向键就完全没反应，终端里还会看到 `^[[A` 这种乱码。解决方法就是用鼠标点一下那个终端，确保它在最前面。
 
-`turtle_teleop_key` 发送的速度值：
+### 5.2 看话题、从终端发指令
 
-| 按键 | 线速度 linear.x | 角速度 angular.z |
-| :--- | ---: | ---: |
-| ↑ | +2.0 | 0 |
-| ↓ | -2.0 | 0 |
-| ← | 0 | +2.0 |
-| → | 0 | -2.0 |
+先列一下有哪些话题：
 
-### 7.2 查看话题并从终端控制
-
-**① 列出所有话题**
-
-```bash
+```
 rostopic list
 ```
 
-其中与本题相关的两个：
+跟这个任务有关的两个：
 
-| 话题 | 方向 | 消息类型 | 作用 |
-| :--- | :--- | :--- | :--- |
-| `/turtle1/cmd_vel` | 订阅（输入） | `geometry_msgs/Twist` | 接收速度指令 |
-| `/turtle1/pose` | 发布（输出） | `turtlesim/Pose` | 发布位置与朝向 |
+`/turtle1/cmd_vel` 是接收速度指令的，消息类型 `geometry_msgs/Twist`。
 
-**② 查看话题详情**
+`/turtle1/pose` 是发布乌龟位置和朝向的，消息类型 `turtlesim/Pose`。
 
-```bash
+再确认一下前者：
+
+```
 rostopic info /turtle1/cmd_vel
 ```
 
-![rostopic 话题查询](../imgs/20-task5-topicinfo.png)
+![话题信息](../imgs/20-task5-topicinfo.png)
 
-*图 20：`rostopic list | grep turtle` 与 `rostopic info /turtle1/cmd_vel` 的输出*
+任务书要求写出来的两项，这里直接答：速度话题的完整名字是 `/turtle1/cmd_vel`，消息类型是 `geometry_msgs/Twist`。
 
-**题目要求的两项信息（正文作答）：**
+从终端发前进指令：
 
-- **速度话题的完整名称：** `/turtle1/cmd_vel`
-- **消息类型：** `geometry_msgs/Twist`
-
-**③ 从终端发送前进指令**
-
-```bash
+```
 rostopic pub -r 2 /turtle1/cmd_vel geometry_msgs/Twist \
 '{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}'
 ```
 
-![rostopic pub 控制小乌龟](../imgs/21-task5-pub.png)
+![rostopic pub](../imgs/21-task5-pub.png)
 
-*图 21：`bash /tmp/pub.sh` 执行上述命令，小乌龟沿直线前进并留下轨迹*
+小乌龟就沿直线往前走了。参数解释一下：`-r 2` 是以 2Hz 持续发，不加的话只发一次乌龟几乎不动；`linear.x = 1.0` 是前进速度 1m/s；`angular.z = 0` 表示不转向，所以走直线。
 
-**参数说明：**
+后面那段带花括号的 YAML 一定要用单引号包起来，因为里面有逗号和冒号，不包的话会被 shell 按空格拆成好几个参数，rostopic 就解析错了。
 
-| 部分 | 含义 |
-| :--- | :--- |
-| `-r 2` | 以 **2 Hz** 持续发布（不加 `-r` 只发一次，乌龟几乎不动） |
-| `/turtle1/cmd_vel` | 目标话题 |
-| `geometry_msgs/Twist` | 消息类型 |
-| `linear.x = 1.0` | 前进速度 1 m/s |
-| `angular.z = 0` | 不转向 → 走直线 |
-
-**为什么要加单引号：** YAML 内容里有逗号和冒号，不加引号会被 shell 按空格拆成多个参数，
-`rostopic` 会解析失败。
-
-### 7.3 用 Python 程序画圆
+### 5.3 用 Python 画圆
 
 `scripts/draw_circle.py`：
 
 ```python
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""任务 5.3：用 Python 控制小乌龟画圆
-
-原理：线速度 linear.x 和角速度 angular.z 同时为非零常量时，
-小乌龟一边前进一边转向，轨迹就是一个圆。半径 r = v / ω。
-本例 v = 1.0 m/s，ω = 1.0 rad/s，所以半径 r = 1.0 m。
-"""
 
 import rospy
 from geometry_msgs.msg import Twist
@@ -771,20 +567,18 @@ from geometry_msgs.msg import Twist
 def draw_circle():
     rospy.init_node('draw_circle', anonymous=True)
 
-    # 发布到小乌龟的速度话题
     pub = rospy.Publisher('/turtle1/cmd_vel', Twist, queue_size=10)
-
-    rate = rospy.Rate(10)  # 10 Hz
+    rate = rospy.Rate(10)
 
     vel = Twist()
-    vel.linear.x = 1.0     # 前进速度
+    vel.linear.x = 1.0
     vel.linear.y = 0.0
     vel.linear.z = 0.0
     vel.angular.x = 0.0
     vel.angular.y = 0.0
-    vel.angular.z = 1.0    # 转向角速度
+    vel.angular.z = 1.0
 
-    rospy.loginfo("开始画圆: linear.x=%.1f m/s, angular.z=%.1f rad/s, 半径=%.1f m",
+    rospy.loginfo("开始画圆: linear.x=%.1f, angular.z=%.1f, 半径=%.1f",
                   vel.linear.x, vel.angular.z, vel.linear.x / vel.angular.z)
 
     while not rospy.is_shutdown():
@@ -799,312 +593,178 @@ if __name__ == '__main__':
         pass
 ```
 
-运行前**先确认 7.2 的 `rostopic pub` 已停止**（否则两个发布者会同时控制同一只乌龟）：
+跑之前记得把 5.2 那个 `rostopic pub` 先 Ctrl+C 停掉，不然后面两个发布者一起控制同一只乌龟会很乱。
 
-```bash
+```
 rosrun beginner_tutorials draw_circle.py
 ```
 
-![画圆轨迹](../imgs/22-task5-circle.png)
+![画圆](../imgs/22-task5-circle.png)
 
-*图 22：小乌龟沿圆形轨迹运动一周，形成一个完整的圆*
+![画圆终端](../imgs/23-task5-circle-term.png)
 
-![画圆时的节点日志](../imgs/23-task5-circle-term.png)
+小乌龟绕了一圈，画出一个完整的圆。
 
-*图 23：终端显示节点日志 `开始画圆: linear.x=1.0 m/s, angular.z=1.0 rad/s, 半径=1.0 m`*
-
-**画圆原理：**
-
-| 参数 | 值 | 效果 |
-| :--- | ---: | :--- |
-| `linear.x` | 1.0 m/s | 每秒前进 1 米 |
-| `angular.z` | 1.0 rad/s | 每秒转过 1 弧度 |
-| 圆的半径 | `v/ω = 1.0 m` | 前进与转向的比值决定转弯半径 |
-| 转一圈用时 | `2π/ω ≈ 6.28 s` | |
-
-**改半径的方法：** 保持 `ω` 不变只改 `v`（`v` 越大圆越大），或保持 `v` 只改 `ω`。
+为什么这样能成圆：线速度 `linear.x` 是 1.0，角速度 `angular.z` 是 1.0，两个都不为零，乌龟就一边往前冲一边转，轨迹自然是圆。半径等于线速度除以角速度，所以这里是 1.0 米。想画大圆就把线速度调大，想画小圆就把角速度调大。
 
 ---
 
-## 八、遇到的问题与解决方法
+## 六、踩的坑
 
-### 8.1 ROS 源 GPG 报错：`NO_PUBKEY F42ED6FBAB17C654`
+### 6.1 ROS 源报 NO_PUBKEY
 
-**现象**
-
-添加 ROS 源后执行 `apt update`，报错：
+装到一半 `apt update` 出错了：
 
 ```
 W: GPG error: http://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu focal InRelease:
    The following signatures couldn't be verified because the public key is
    not available: NO_PUBKEY F42ED6FBAB17C654
-E: The repository 'http://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu focal InRelease' is not signed.
+E: The repository ... is not signed.
 ```
 
-随后 `apt install ros-noetic-desktop-full` 直接失败：
+然后 `apt install ros-noetic-desktop-full` 直接说找不到这个包。
+
+这里其实是两个问题叠在一起：一个是公钥根本没下载成功（当时 raw.githubusercontent.com 拉不下来），另一个是即使公钥下到 `/usr/share/keyrings/` 了，软件源里没有用 `signed-by` 指过去，apt 照样认为这个源没签名。
+
+我的解决办法是把公钥弄成二进制格式放好，然后在软件源里明确写上用哪个公钥：
 
 ```
-E: Unable to locate package ros-noetic-desktop-full
-```
-
-**原因**
-
-两个问题叠加：
-
-1. 公钥没能成功导入（网络原因，`raw.githubusercontent.com` 当时拉不下来）
-2. 即使公钥下载到 `/usr/share/keyrings/`，`sources.list` 里**没有用 `signed-by`
-   指向它**，apt 仍然认为该源未签名
-
-**解决**
-
-把公钥以**二进制格式**放到 `/usr/share/keyrings/`，并在软件源中显式声明 `signed-by`：
-
-```bash
-# 二进制公钥（文件头 0x99 表示旧格式 OpenPGP 公钥包）
 sudo cp ros-key.gpg /usr/share/keyrings/ros-archive-keyring.gpg
 
-# 软件源带 signed-by
 echo "deb [signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
 http://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu focal main" \
   | sudo tee /etc/apt/sources.list.d/ros-latest.list
 
 sudo apt update
-apt-cache policy ros-noetic-desktop-full   # 出现 Candidate 即成功
+apt-cache policy ros-noetic-desktop-full
 ```
 
-验证时输出 `Candidate: 1.5.0-1focal.20250521.014741`，说明源已可用。
+`apt-cache policy` 能看到候选版本号之后就正常装了。
 
-**经验：** 遇到 `NO_PUBKEY`，先确认公钥文件**真的存在且非空**，
-再检查 `sources.list` 是否写了 `signed-by`。只做前者不做后者，问题依旧。
+所以碰到 NO_PUBKEY，光把公钥文件放对地方还不够，还得让 sources.list 知道去哪找它。
 
-### 8.2 `rosrun` 报 `package 'beginner_tutorials' not found`
+### 6.2 rosrun 说找不到包
 
-**现象**
-
-```bash
-$ rosrun beginner_tutorials hello_ros.py
+```
 [rospack] Error: package 'beginner_tutorials' not found
 ```
 
-**原因**
+包明明在 `~/catkin_ws/src` 下面，但 rosrun 找不到。原因是工作空间的环境没 source 进去，`ROS_PACKAGE_PATH` 里只有 `/opt/ros/noetic/share`，不含自己的 src。
 
-功能包在工作空间里，但**工作空间的环境没有被 source**。
-`rosrun` 靠 `ROS_PACKAGE_PATH` 找包，而当时的 `ROS_PACKAGE_PATH` 只有
-`/opt/ros/noetic/share`，不含 `~/catkin_ws/src`。
+先确认编译产物在不在：
 
-**排查**
-
-```bash
-ls ~/catkin_ws/devel/setup.bash   # 确认编译产物存在
-echo $ROS_PACKAGE_PATH            # 看路径里有没有自己的 src
+```
+ls ~/catkin_ws/devel/setup.bash
+echo $ROS_PACKAGE_PATH
 ```
 
-**解决**
+然后 source 一下就行：
 
-```bash
+```
 source ~/catkin_ws/devel/setup.bash
-# 或永久写入
+```
+
+要一劳永逸就写进 bashrc：
+
+```
 echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
 ```
 
-**经验：** `catkin_make` 成功 ≠ 能用 `rosrun`。编译完必须 source `devel/setup.bash`，
-这是 ROS 新手最常踩的坑（称为"工作空间叠加/overlay"）。
+这个坑很典型，`catkin_make` 成功不代表能用 `rosrun`，还得 source 一次。
 
-### 8.3 `~/.bashrc` 被写到了 root 家目录
+### 6.3 环境变量为空
 
-**现象**
+一开始我用 `sudo bash install.sh` 跑的安装脚本，脚本里有 `echo "..." >> ~/.bashrc`，结果开新终端 `ROS_DISTRO` 是空的。
 
-用 `sudo bash install.sh` 安装时，脚本里的 `echo "..." >> ~/.bashrc` 追加到了
-`/root/.bashrc`，导致普通用户 `ubuntu` 开新终端后 `ROS_DISTRO` 为空。
+查了一下才明白，`sudo` 跑的时候 `$HOME` 变成 `/root` 了，`~` 自然就展开成 `/root`，所以那行被写进了 `/root/.bashrc`，普通用户根本读不到。
 
-**原因**
+改成写绝对路径就好了：
 
-`sudo` 运行时 `$HOME` 变成了 `/root`，`~` 也就展开成 `/root`。
-
-**解决**
-
-明确写绝对路径，或直接以普通用户身份追加：
-
-```bash
+```
 echo "source /opt/ros/noetic/setup.bash" >> /home/ubuntu/.bashrc
 source ~/.bashrc
-env | grep ROS   # 验证
+env | grep ROS
 ```
 
-**经验：** 以 root 身份运行的安装脚本里**不要用 `~` 或 `$HOME`** 去修改用户配置，
-要用明确路径或 `$SUDO_USER` 推导。
+以后写安装脚本，凡是改用户配置的地方都不能用 `~` 或 `$HOME`。
 
-### 8.4 键盘控制小乌龟没反应
+### 6.4 apt 卡在等待锁
 
-**现象**
+装 xdotool 的时候卡住了，屏幕上一直刷：
 
-在第三个终端跑 `turtle_teleop_key` 后按方向键，终端里出现 `^[[A^[[B` 之类字符，
-但小乌龟不动。
-
-**原因**
-
-`turtle_teleop_key` 只能读取**当前拥有焦点的窗口**的按键。如果焦点在别处
-（比如点了 Turtlesim 窗口、或者切到了别的标签页），按键不会送到该节点。
-
-**解决**
-
-用鼠标点击 `turtle_teleop_key` 所在的终端区域，确保它是活动窗口，再按方向键。
-看到终端显示 `Reading from keyboard` 且不再回显 `^[[A` 就说明接管成功了。
-
-### 8.5 安装过程中 `apt` 卡在 `Waiting for cache lock`
-
-**现象**
-
-```bash
+```
 Waiting for cache lock: Could not get lock /var/lib/dpkg/lock-frontend.
 It is held by process 37769 (unattended-upgr)... 131s
 ```
 
-**原因**
+是 Ubuntu 的自动更新服务 `unattended-upgrades` 在后台装安全更新，占着 dpkg 的锁。
 
-Ubuntu 的**自动更新服务 `unattended-upgrades`** 正在后台装安全更新，占着 dpkg 锁。
+这种情况等它跑完就行，一般几分钟。如果急着装可以先把自动更新停掉：
 
-**解决**
-
-- 推荐：**等它自己跑完**（通常会继续倒计时，几分钟内完成）
-- 或先确认没有别的 apt 在跑，再停掉自动更新：
-
-```bash
+```
 sudo systemctl stop unattended-upgrades
 ```
 
-**经验：** 这是 Ubuntu 桌面版常见现象，不是安装失败。**不要**用 `rm` 删锁文件，
-那会导致 dpkg 状态损坏。
+千万别去 rm 那个 lock 文件，会把 dpkg 状态搞坏，后面更麻烦。
 
 ---
 
-## 九、总结与下周计划
+## 七、小结
 
-### 9.1 本周收获
+### 7.1 这周搞清楚的东西
 
-**① 从"会用命令"到"理解机制"**
+最主要是把 ROS 的通信模型弄明白了。节点之间不是直接调用的，而是通过话题松耦合地传数据：发布者往话题里塞，订阅者从话题里取，两边互相不知道。用 rqt_graph 一看就直观了。
 
-这周最大的转变是搞清楚了 ROS 的**通信模型**：
-节点之间不直接调用，而是通过 **话题（Topic）** 松耦合通信——
-发布者往话题里写，订阅者从话题里读，双方互不知道对方的存在。
-`rqt_graph` 把这种关系可视化了，一眼就能看出数据往哪流。
+另外三个"必须先做"我也记住了：不先开 roscore，节点连不上 master；不 source `devel/setup.bash`，rosrun 找不到自己的包；不给 py 加执行权限，rosrun 报权限错误。这三条踩过一次就不会再犯。
 
-**② 三个"必须"记牢了**
-
-| 必须 | 原因 |
-| :--- | :--- |
-| 必须先 `roscore` | 没有 Master，节点无法注册和发现彼此 |
-| 必须 `source devel/setup.bash` | 否则 `rosrun` 找不到自己的包 |
-| 必须 `chmod +x` Python 节点 | 否则 `rosrun` 报权限错误 |
-
-**③ Python 节点的固定骨架**
-
-四个节点写下来，发现 rospy 程序的结构高度统一：
+写四个节点下来，发现 rospy 程序其实都是一个骨架：
 
 ```python
 import rospy
+
 def main():
-    rospy.init_node('名字')      # 1. 注册节点
-    pub = rospy.Publisher(...)   # 2. 建发布者 / rospy.Subscriber(...) 建订阅者
-    while not rospy.is_shutdown():   # 3. 循环发布 / 或 rospy.spin() 等回调
+    rospy.init_node('名字')
+    pub = rospy.Publisher(...)        # 或者 rospy.Subscriber(...)
+    while not rospy.is_shutdown():
         ...
 ```
 
-**④ 数值关系可以反推**
+区别只在于有没有循环、有没有回调。
 
-画圆那个例子让我第一次直观理解了 `v = ωr`：
-`linear.x=1.0` + `angular.z=1.0` → 半径 1 米。想画大圆就加速、想画小圆就多转，
-参数和几何形状是直接对应的。
+画圆那个例子让我第一次直观感受到 `v = ωr`。线速度 1、角速度 1，半径就是 1 米，想改圆的大小直接调参数就行，不用改别的。
 
-### 9.2 关于附加题
+### 7.2 附加题没做
 
-附加题（多乌龟 launch + rqt_graph + rqt_plot）本周**未完成**。
+附加题（多乌龟 launch + rqt_graph + rqt_plot）我没完成。任务书写了不影响 1 到 5 的验收，所以这周先把必做的五个任务跑通、验证稳定了。
 
-按任务书说明，"未完成本题不影响任务 1–5 的验收"。未做的原因是本周把时间优先投入在
-把必做的五个任务全部跑通并验证稳定上，尤其是 ROS 安装环节遇到了 GPG 公钥问题，
-排查占用了较多时间。
+主要是时间不够，光 ROS 安装那块 GPG 的问题就折腾了一阵。
 
-不过概念已经理解：
+不过概念我看懂了。launch 文件就是把"开 roscore + 开几个节点"写进一个 `.launch` 文件，用 `roslaunch` 一次起来。命名空间是给话题和节点加前缀，比如 `sim1/turtle1/cmd_vel` 和 `sim2/turtle1/cmd_vel`，两个 turtlesim 就不会互相干扰。话题重映射是启动时把 `cmd_vel` 指到别的话题上去，不用改代码。
 
-- **launch 文件**可以把"启动 roscore + 多个节点"写进一个 `.launch` 文件，用 `roslaunch` 一键启动
-- **命名空间（namespace）** 的作用是给话题和节点加前缀，例如 `sim1/turtle1/cmd_vel`
-  与 `sim2/turtle1/cmd_vel`，从而让两个 turtlesim 实例互不干扰
-- **话题重映射（remap）** 可以在启动时把 `cmd_vel` 重定向到别的话题，而不改代码
+### 7.3 下周打算
 
-下周如有时间会补上。
-
-### 9.3 下周计划
-
-| 计划 | 说明 |
-| :--- | :--- |
-| 补做附加题 | 多乌龟 launch + rqt_graph + rqt_plot |
-| 学习 launch 文件 | 把本周的多终端手工启动改成一个 launch 文件 |
-| 了解 tf 与传感器消息 | 为小车的定点巡检与拍照做准备 |
-| 相机与图像话题 | `sensor_msgs/Image`、`cv_bridge`，为拍照功能打基础 |
+补一下附加题。然后把多终端手工启动改成写 launch 文件。再看看 tf 和传感器消息，还有相机相关的 `sensor_msgs/Image` 和 `cv_bridge`，这几个应该是做小车拍照要用到的。
 
 ---
 
-## 附录 A：命令速查
+## 附录：命令备忘
 
-### Linux 基础
+Linux 这边常用的：
 
-| 操作 | 命令 |
-| :--- | :--- |
-| 建目录 | `mkdir -p 路径` |
-| 建空文件 | `touch 文件` |
-| 复制 / 移动 | `cp 源 目标` / `mv 源 目标` |
-| 删除 | `rm 文件` / `rm -r 目录` |
-| 详细列表 | `ls -l` |
-| 递归搜索内容 | `grep -rn 关键字 目录` |
-| 装软件 | `sudo apt install -y 包名` |
-| 查已装 | `dpkg -l \| grep 包名` |
-| 查进程 | `ps aux \| grep 进程名` |
-| 杀进程 | `kill -9 PID` |
+`mkdir -p 路径` 建目录，`touch 文件` 建空文件，`cp` 复制，`mv` 移动或改名，`rm -r` 删目录，`ls -l` 看详情，`grep -rn 关键字 目录` 递归搜内容，`sudo apt install -y 包名` 装软件，`dpkg -l | grep 包名` 查装没装，`ps aux | grep 名字` 找进程，`kill -9 PID` 杀进程。
 
-### Python
+Python 就两条：`python3 --version` 看版本，`python3 文件名.py` 运行。
 
-| 操作 | 命令 |
-| :--- | :--- |
-| 版本 | `python3 --version` |
-| 运行脚本 | `python3 文件名.py` |
+ROS 环境：
 
-### ROS 环境
+`source /opt/ros/noetic/setup.bash` 加载系统 ROS，`source ~/catkin_ws/devel/setup.bash` 加载自己的工作空间，`env | grep ROS` 看变量，`rosversion -d` 看发行版。
 
-| 操作 | 命令 |
-| :--- | :--- |
-| 加载环境 | `source /opt/ros/noetic/setup.bash` |
-| 加载工作空间 | `source ~/catkin_ws/devel/setup.bash` |
-| 看 ROS 变量 | `env \| grep ROS` |
-| 版本 | `rosversion -d` |
+catkin：`catkin_init_workspace` 在 src 下初始化，`catkin_make` 在 catkin_ws 下编译，`catkin_create_pkg 包名 依赖...` 建包，`rm -rf build devel && catkin_make` 清理重编。
 
-### catkin 工作空间
+ROS 命令：`roscore` 起核心，`rosnode list` 列节点，`rosnode info /节点` 看详情，`rostopic list` 列话题，`rostopic info /话题` 看话题详情，`rostopic echo /话题` 看内容，`rostopic pub -r 2 /话题 类型 '{...}'` 发消息，`rosrun 包名 脚本.py` 跑自己的节点，`rosrun rqt_graph rqt_graph` 看连接图。
 
-| 操作 | 命令 |
-| :--- | :--- |
-| 初始化 | `catkin_init_workspace`（在 `src/` 下） |
-| 编译 | `catkin_make`（在 `catkin_ws/` 下） |
-| 建功能包 | `catkin_create_pkg 包名 依赖1 依赖2` |
-| 清理重编 | `rm -rf build devel && catkin_make` |
-
-### ROS 通信与 Turtlesim
-
-| 操作 | 命令 |
-| :--- | :--- |
-| 启动核心 | `roscore` |
-| 列节点 | `rosnode list` |
-| 节点详情 | `rosnode info /节点名` |
-| 列话题 | `rostopic list` |
-| 话题详情 | `rostopic info /话题名` |
-| 看话题内容 | `rostopic echo /话题名` |
-| 发消息 | `rostopic pub -r 2 /话题 类型 '{...}'` |
-| 启动 turtlesim | `rosrun turtlesim turtlesim_node` |
-| 键盘控制 | `rosrun turtlesim turtle_teleop_key` |
-| 运行自己的节点 | `rosrun 包名 脚本名.py` |
-| 通信关系图 | `rosrun rqt_graph rqt_graph` |
+小乌龟：`rosrun turtlesim turtlesim_node` 开仿真窗口，`rosrun turtlesim turtle_teleop_key` 键盘控制。
 
 ---
 
-> **说明：** 本报告所有命令输出、版本号、截图均为实际执行结果。
->
-> 图 1–23 全部截取自 Ubuntu 20.04.6 LTS（ROS Noetic）虚拟机的真实终端与 GUI 窗口，
-> 未作任何拼接或修改。
+本报告里的命令输出和截图都是实际跑出来的，没有编造。截图全部来自 Ubuntu 20.04.6 虚拟机里的真实终端和窗口。
