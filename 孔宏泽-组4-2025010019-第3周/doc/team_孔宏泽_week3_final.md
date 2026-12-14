@@ -182,7 +182,7 @@ rosservice list
 rosservice type /add_two_ints
 ```
 
-![服务接口](images/01-service-interface.png)
+![服务接口](../images/01-service-interface.png)
 
 *图 1：`rossrv show` 看到请求 a、b 和响应 sum；`rosservice list` 里能看到 /add_two_ints，类型是 beginner_tutorials/AddTwoInts*
 
@@ -195,13 +195,13 @@ rosservice type /add_two_ints
 
 先跑客户端 `3 5`，再跑一次 `10 20`：
 
-![客户端](images/03-service-client.png)
+![客户端](../images/03-service-client.png)
 
 *图 2：客户端发了两次请求，分别收到 8 和 30*
 
 服务端这边同时打印了两次收到的请求：
 
-![服务端](images/02-service-server.png)
+![服务端](../images/02-service-server.png)
 
 *图 3：服务端打印"收到请求: a=3, b=5 -> 计算得 sum=8"和"a=10, b=20 -> sum=30"*
 
@@ -294,7 +294,7 @@ roll 和 pitch 都是 0，z 方向平移也是 0——这就是"用平面运动�
 
 时间戳用 `rospy.Time.now()`，因为用的是系统时间。
 
-![pose_to_tf 运行](images/04-tf-posetf.png)
+![pose_to_tf 运行](../images/04-tf-posetf.png)
 
 *图 4：pose_to_tf 启动并记录了平移原点*
 
@@ -327,7 +327,7 @@ roll 和 pitch 都是 0，z 方向平移也是 0——这就是"用平面运动�
 </launch>
 ```
 
-![静态 TF 启动](images/05-tf-static-launch.png)
+![静态 TF 启动](../images/05-tf-static-launch.png)
 
 *图 5：roslaunch 一次性起了四个 static_transform_publisher*
 
@@ -356,19 +356,19 @@ roll 和 pitch 都是 0，z 方向平移也是 0——这就是"用平面运动�
 rosrun tf tf_echo odom camera_optical_frame
 ```
 
-![运动前](images/06-tf-before.png)
+![运动前](../images/06-tf-before.png)
 
 *图 6：还没动的时候，odom 到 camera_optical_frame 只有安装偏移 [0.200, 0.000, 0.300]*
 
 然后用键盘控制让小乌龟前进并转向：
 
-![移动](images/07-tf-moved.png)
+![移动](../images/07-tf-moved.png)
 
 *图 7：小乌龟走到 (7.06, 7.88)，朝向 1.98 rad*
 
 再查一次同样的变换：
 
-![运动后](images/08-tf-after.png)
+![运动后](../images/08-tf-after.png)
 
 *图 8：平移变成 [5.704, -2.235, 0.300]，偏航变成 -127.31°，说明车体动了*
 
@@ -379,15 +379,15 @@ rosrun tf tf_echo odom camera_optical_frame
 （平移和偏航都在变）。`base_link → camera_link` 和 `camera_link → camera_optical_frame`
 都是安装关系，车怎么动它们都不变。验证一下：
 
-![base 到 camera](images/09-tf-base-camera.png)
+![base 到 camera](../images/09-tf-base-camera.png)
 
 *图 9：base_link 到 camera_link 一直是 [0.200, 0.000, 0.300]，rpy 全 0*
 
-![base 到光学](images/10-tf-base-optical.png)
+![base 到光学](../images/10-tf-base-optical.png)
 
 *图 10：base_link 到 camera_optical_frame 是 [0.200, 0.000, 0.300]，rpy [-90°, 0, -90°]，时间戳是 0.000（静态变换没有时间）*
 
-![base 到激光](images/11-tf-base-laser.png)
+![base 到激光](../images/11-tf-base-laser.png)
 
 *图 11：base_link 到 laser 是 [0.100, 0.000, 0.200]*
 
@@ -397,13 +397,13 @@ rosrun tf tf_echo odom camera_optical_frame
 rosrun tf view_frames
 ```
 
-![view_frames 输出](images/12-tf-viewframes.png)
+![view_frames 输出](../images/12-tf-viewframes.png)
 
 *图 12：Listening to /tf for 5.0 seconds，然后生成 frames.pdf*
 
 生成的 `frames.pdf` 是这样的：
 
-![TF 树](images/13-tf-tree.png)
+![TF 树](../images/13-tf-tree.png)
 
 *图 13：frames.pdf 里的 TF 树结构*
 
@@ -432,7 +432,7 @@ timeout 3 rostopic pub -r 10 /turtle1/cmd_vel geometry_msgs/Twist \
 '{linear: {x: 1.0}, angular: {z: 0.6}}'
 ```
 
-![Fixed Frame = odom](images/14-rviz-odom.png)
+![Fixed Frame = odom](../images/14-rviz-odom.png)
 
 *图 14：Fixed Frame 为 odom，左上角是 odom 原点，右下角是车体和相机的坐标系*
 
@@ -443,7 +443,7 @@ timeout 3 rostopic pub -r 10 /turtle1/cmd_vel geometry_msgs/Twist \
 
 把 Fixed Frame 改成 `base_link`：
 
-![Fixed Frame = base_link](images/15-rviz-base.png)
+![Fixed Frame = base_link](../images/15-rviz-base.png)
 
 *图 15：Fixed Frame 为 base_link，车体坐标系变成原点，相机坐标系贴在它旁边*
 
@@ -528,7 +528,7 @@ Gazebo 会去模型数据库下载模型，虚拟机里网络一卡，整个界�
 
 Xacro 能正常解析：
 
-![URDF 检查](images/16-urdf-check.png)
+![URDF 检查](../images/16-urdf-check.png)
 
 *图 16：xacro 生成 201 行 URDF，文件都放到 urdf/、worlds/、launch/ 下*
 
@@ -614,7 +614,7 @@ roslaunch beginner_tutorials week3_gazebo.launch
 
 车模在场景里长这样：
 
-![Gazebo 车模](images/17-gazebo-car.png)
+![Gazebo 车模](../images/17-gazebo-car.png)
 
 *图 17：四轮车在 week3.world 场景里，蓝色底盘加四个黑色轮子*
 
@@ -624,7 +624,7 @@ roslaunch beginner_tutorials week3_gazebo.launch
 rosrun teleop_twist_keyboard teleop_twist_keyboard.py
 ```
 
-![键盘控制](images/18-gazebo-teleop.png)
+![键盘控制](../images/18-gazebo-teleop.png)
 
 *图 18：teleop_twist_keyboard 的按键说明，i 前进、j 左转、l 右转、k 停止*
 
@@ -641,7 +641,7 @@ rosbag record -O ~/week3_drive.bag /cmd_vel /odom /tf /tf_static
 
 录完用 `rosbag info` 看：
 
-![rosbag info](images/19-rosbag-info.png)
+![rosbag info](../images/19-rosbag-info.png)
 
 *图 19：74 秒、7558 条消息，四个话题都在*
 
@@ -672,7 +672,7 @@ rosparam set /use_sim_time true
 rosbag play --clock ~/week3_drive.bag
 ```
 
-![RViz 回放](images/20-rviz-playback.png)
+![RViz 回放](../images/20-rviz-playback.png)
 
 *图 20：Gazebo 已关闭，RViz 里回放出红色的里程计轨迹，末端是车体当前坐标系*
 
