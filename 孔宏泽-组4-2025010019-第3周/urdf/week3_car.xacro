@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<!-- Week3 任务4：四轮小车模型（Xacro）
+     底盘 0.42 x 0.26 x 0.12 m，四个轮子半径 0.06 m，
+     驱动插件用 gazebo_ros_skid_steer_drive，左右各取一个轮关节驱动。
+-->
+<robot name="week3_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ============ 尺寸与质量参数 ============ -->
+  <xacro:property name="chassis_len"  value="0.42"/>
+  <xacro:property name="chassis_wid"  value="0.26"/>
+  <xacro:property name="chassis_hgt"  value="0.12"/>
+  <xacro:property name="chassis_mass" value="5.0"/>
+
+  <xacro:property name="wheel_r"      value="0.06"/>
+  <xacro:property name="wheel_w"      value="0.035"/>
+  <xacro:property name="wheel_mass"   value="0.35"/>
+
+  <!-- 轮子安装位置：前后 ±0.13，左右 ±0.115，高度 -0.06（使轮底落在 z=-0.12） -->
+  <xacro:property name="wheel_x"      value="0.13"/>
+  <xacro:property name="wheel_y"      value="0.115"/>
+  <xacro:property name="wheel_z"      value="-0.06"/>
+
+  <!-- ============ 底盘 ============ -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_len} ${chassis_wid} ${chassis_hgt}"/>
+      </geometry>
+      <material name="chassis_blue">
+        <color rgba="0.15 0.35 0.85 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_len} ${chassis_wid} ${chassis_hgt}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="${chassis_mass}"/>
+      <!-- 长方体惯性张量 -->
+      <inertia
+        ixx="${chassis_mass*(chassis_wid*chassis_wid + chassis_hgt*chassis_hgt)/12.0}"
+        ixy="0.0" ixz="0.0"
+        iyy="${chassis_mass*(chassis_len*chassis_len + chassis_hgt*chassis_hgt)/12.0}"
+        iyz="0.0"
+        izz="${chassis_mass*(chassis_len*chassis_len + chassis_wid*chassis_wid)/12.0}"/>
+    </inertial>
+  </link>
+
+  <!-- Gazebo 里给底盘上色 -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <!-- ============ 轮子宏 ============ -->
+  <xacro:macro name="wheel_link" params="name x y">
+    <link name="${name}">
+      <visual>
+        <!-- 圆柱默认沿 z 轴，绕 x 轴转 90 度后轴心朝向 y -->
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r}" length="${wheel_w}"/>
+        </geometry>
+        <material name="wheel_dark">
+          <color rgba="0.12 0.12 0.12 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_r}" length="${wheel_w}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <inertia
+          ixx="${wheel_mass*(3.0*wheel_r*wheel_r + wheel_w*wheel_w)/12.0}"
+          ixy="0.0" ixz="0.0"
+          iyy="${wheel_mass*wheel_r*wheel_r/2.0}"
+          iyz="0.0"
+          izz="${wheel_mass*(3.0*wheel_r*wheel_r + wheel_w*wheel_w)/12.0}"/>
+      </inertial>
+    </link>
+
+    <joint name="joint_${name}" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}"/>
+      <origin xyz="${x} ${y} ${wheel_z}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.02" friction="0.0"/>
+    </joint>
+
+    <gazebo reference="${name}">
+      <material>Gazebo/Black</material>
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- 四个轮子：前左、前右、后左、后右 -->
+  <xacro:wheel_link name="front_left"  x="${wheel_x}"  y="${wheel_y}"/>
+  <xacro:wheel_link name="front_right" x="${wheel_x}"  y="-${wheel_y}"/>
+  <xacro:wheel_link name="rear_left"   x="-${wheel_x}" y="${wheel_y}"/>
+  <xacro:wheel_link name="rear_right"  x="-${wheel_x}" y="-${wheel_y}"/>
+
+  <!-- ============ 驱动插件 ============ -->
+  <!-- gazebo_ros_skid_steer_drive 需要四个轮关节：左前/左后/右前/右后，
+       同一侧两个轮子同速，符合滑移转向（skid steer）特性 -->
+  <gazebo>
+    <plugin name="skid_steer_drive" filename="libgazebo_ros_skid_steer_drive.so">
+      <updateRate>50.0</updateRate>
+      <robotNamespace>/</robotNamespace>
+
+      <leftFrontJoint>joint_front_left</leftFrontJoint>
+      <leftRearJoint>joint_rear_left</leftRearJoint>
+      <rightFrontJoint>joint_front_right</rightFrontJoint>
+      <rightRearJoint>joint_rear_right</rightRearJoint>
+
+      <wheelSeparation>${2.0*wheel_y}</wheelSeparation>
+      <wheelDiameter>${2.0*wheel_r}</wheelDiameter>
+      <torque>20.0</torque>
+
+      <!-- 输入：键盘节点发布到这个话题 -->
+      <commandTopic>cmd_vel</commandTopic>
+
+      <!-- 输出：里程计 -->
+      <odometryTopic>odom</odometryTopic>
+      <odometryFrame>odom</odometryFrame>
+      <odometryRate>20.0</odometryRate>
+      <robotBaseFrame>base_link</robotBaseFrame>
+
+      <!-- 发布 odom -> base_link 的 TF -->
+      <publishOdomTF>true</publishOdomTF>
+      <publishWheelTF>true</publishWheelTF>
+      <publishWheelJointState>true</publishWheelJointState>
+    </plugin>
+  </gazebo>
+
+</robot>

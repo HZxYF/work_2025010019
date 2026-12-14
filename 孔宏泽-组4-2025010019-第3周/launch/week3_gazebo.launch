@@ -1,0 +1,35 @@
+<launch>
+  <!-- Week3 任务4：载入场景 + 生成四轮小车 + 启动键盘控制 -->
+
+  <arg name="world_name" default="$(find beginner_tutorials)/worlds/week3.world"/>
+  <arg name="use_sim_time" default="true"/>
+
+  <!-- 用 world_name 重载保存好的简单场景 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_name)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+  <!-- 解析 xacro 得到 URDF，放进参数服务器 -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro $(find beginner_tutorials)/urdf/week3_car.xacro"/>
+
+  <!-- 把车模生成到场景中，起点抬高 0.12 m 让轮子刚好接触地面 -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_week3_car"
+        args="-urdf -model week3_car -param robot_description -x 0 -y 0 -z 0.12"
+        output="screen"/>
+
+  <!-- 发布各连杆之间的 TF（车体与四个轮子） -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher"
+        name="robot_state_publisher" output="screen"/>
+
+  <!-- 把 /odom 转成 odom -> base_link 的 TF
+       （Noetic 的 skid_steer_drive 插件本身不发 TF，故补这个节点） -->
+  <node pkg="beginner_tutorials" type="odom_to_tf.py"
+        name="odom_to_tf" output="screen"/>
+
+</launch>
