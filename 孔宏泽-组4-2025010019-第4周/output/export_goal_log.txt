@@ -1,0 +1,37 @@
+
+======================================================================
+校验（导出前）
+======================================================================
+[PASS] S01  site.yaml 可解析且顶层是映射
+[PASS] S02  必填字段 map_id / bounds / device 齐全
+[PASS] S03  map_id 是非空字符串  ->  'lab_a'
+[PASS] S04  site.yaml 所在目录名 == map_id  ->  'lab_a' vs 'lab_a'
+[PASS] S05  bounds 是映射且含 xmin/xmax/ymin/ymax
+[PASS] S06  bounds 四个值都是有限数值
+[PASS] S07  边界顺序正确: xmin(-1.000) < xmax(4.500), ymin(-1.500) < ymax(3.500)
+[PASS] S08  device 是映射且含 x/y
+[PASS] S09  device 的 x/y 是有限数值
+[PASS] W01  waypoints.yaml 可解析且顶层是映射
+[PASS] W02  参考系 frame == 'map'  ->  'map'
+[PASS] W03  points 是列表
+[PASS] W04  points 只含一个点（单点列表）  ->  实际 1 个
+[PASS] W05  点位是映射
+[PASS] W06  点位必填字段 name/x/y/yaw 齐全
+[PASS] W07  name 是非空字符串  ->  'station_1'
+[PASS] W08  x、y、yaw 都是有限数值
+[PASS] W09  x=1.200 在闭区间 [-1.000, 4.500] 内
+[PASS] W10  y=0.800 在闭区间 [-1.500, 3.500] 内
+[PASS] W11  点位 (1.200, 0.800) 在停车区闭区间内
+----------------------------------------------------------------------
+小计: 20 项，通过 20，失败 0 -> 合格
+
+=== 导出 ===
+name        : station_1
+frame_id    : map
+position    : x=1.200, y=0.800, z=0.0
+yaw(deg)    : 33.690
+θ(rad)      : 0.588001
+cos(θ/2) w  : 0.957092
+sin(θ/2) z  : 0.289784
+check z²+w² : 1.000000000000
+已写入: C:\Users\18747\Documents\work_2025010019\孔宏泽-组4-2025010019-第4周\output\goal_preview.json

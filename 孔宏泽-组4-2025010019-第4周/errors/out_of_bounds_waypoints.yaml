@@ -1,0 +1,6 @@
+frame: map
+points:
+- name: station_1
+  x: 1.2
+  y: 4.2
+  yaw: 33.69
