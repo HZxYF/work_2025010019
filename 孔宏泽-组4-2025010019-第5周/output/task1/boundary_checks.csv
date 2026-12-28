@@ -1,0 +1,18 @@
+case_id,category,what,changed_record,expected,actual,pass,reason
+C01,位置边界,误差恰为 0.35 m,err_m = 0.35,允许进入速度检查,accepted_start,True,≤ 0.35 取等号
+C02,位置边界,误差略超界 0.350001 m,err_m = 0.350001,拒绝，不能起算,position_out_of_tolerance,True,> 0.35 即拒绝
+C03,位置边界,误差略小于界 0.349999 m,err_m = 0.349999,允许进入速度检查,accepted_start,True,
+C04,定位异常,缺定位,"err_m=None, pose_age_ms=None",拒绝，不能起算,pose_missing,True,无定位不能进入速度检查
+C05,定位异常,过期定位 age=301 ms,pose_age_ms=301 (>300),拒绝,pose_stale,True,TTL=300 ms
+C06,定位异常,未来定位 age=-1 ms,pose_age_ms=-1,拒绝,pose_from_future,True,stamp 晚于当前不能使用
+C07,关联,旧 run_id 的 status=3,result run_id=T-RUN-OLD,忽略，不置成功标志,reject_result_old_run/no_verified_success,True,run_id 不匹配
+C08,关联,别的 goal_id 的 status=3,result goal_id=T-GOAL-OLD,忽略，不置成功标志,reject_result_other_goal/no_verified_success,True,goal_id 不匹配
+C09,关联,status != 3 (status=2),status=2,不置成功标志，不能起算,reject_result_not_success_status_2/no_verified_success,True,仅 status==3
+C10,关联,result 时间早于 dispatch_ns,result stamp=-1 < dispatch 0,拒绝,reject_result_before_dispatch,True,
+C11,关联,上一轮确认后重新派发新目标,dispatch 新 goal_id=T-GOAL-2；旧确认不能继承,"success=False, timer 清空, 不确认",success=False timer=None reason=no_verified_success,True,dispatch 清空 success/timer/lock
+C12,关联,重新派发后旧目标的成功结果迟到,result goal_id=T-GOAL (旧),忽略,reject_result_other_goal,True,
+C13,时间异常,乱序时间戳 (2500 在 3000 之后),feed stamp 2500,拒绝并清空计时,"timestamp_out_of_order, timer=None",True,必须重新起算
+C14,时间异常,重复时间戳,同一条 2000 再来一次,拒绝并清空计时,"duplicate_timestamp, timer=None",True,重复不能延长计时
+C15,时间异常,采样间隔 60 ms > 50 ms,feed stamp 2060,不能延续旧计时，从本条重起,"gap_restart, elapsed_ms=0.0",True,重新积满 2 s
+C16,时长边界,累计恰为 2000.000 ms,"timer_start=2000 ms, stamp=4000 ms",3900 ms 时未确认，4000 ms 确认,"mid_confirmed=False, at4000=confirmed_once",True,
+C17,触发锁,确认后继续来 20 条合格样本,确认后 feed 20 条合格样本,仍只有 1 次确认,n_confirms=1,True,CONFIRMED 后 already_confirmed_ignored

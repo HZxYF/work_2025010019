@@ -1,0 +1,15 @@
+{
+  "scenario": "T09_after_confirm_messages",
+  "label": "确认后继续来消息（真流确认后的 3666 条）",
+  "changed_record": "无改动；看 i>4000 的 3666 条合格样本是否会产生第二次确认",
+  "expected": "仍只有 1 次确认；之后全部 already_confirmed_ignored",
+  "actual": "confirm i=4000 rel=41.999333 s elapsed=2005.806 ms; n_confirms=1",
+  "pass": true,
+  "n_confirms": 1,
+  "confirm_ns": 1797392898666409915,
+  "confirm_i": 4000,
+  "confirm_rel_s": 41.999333,
+  "elapsed_ms": 2005.80618,
+  "timer_start_ns": 1797392896660603735,
+  "n_after_confirm_ignored": 3666
+}

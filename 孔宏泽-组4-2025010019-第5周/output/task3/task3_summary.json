@@ -1,0 +1,87 @@
+{
+  "n_scenarios": 10,
+  "n_pass": 10,
+  "baseline_confirm_ns": 1797392898666409915,
+  "scenarios": [
+    {
+      "scenario": "T01_normal",
+      "label": "正常到达（真流，无改动）",
+      "changed_record": "无改动；success 事件 = 34.839059 s 的实测记录",
+      "expected": "恰 1 次确认：i=4000, rel=41.999333 s, elapsed=2.005806 s",
+      "actual": "confirm i=4000 rel=41.999333 s elapsed=2005.806 ms; n_confirms=1",
+      "pass": true
+    },
+    {
+      "scenario": "T02_position_out",
+      "label": "位置超差（把 i=3950 的 err 改为 0.36 m）",
+      "changed_record": "i=3950, rel=41.474380 s: err_m 0.074841 -> 0.360000（仅此一条）",
+      "expected": "i=3950 被 position_out_of_tolerance 打断，清空计时；下一条重新起算，再满 2 s 才确认",
+      "actual": "confirm i=4142 rel=43.490161 s elapsed=2005.499 ms; n_confirms=1",
+      "pass": true
+    },
+    {
+      "scenario": "T03_speed_interrupt",
+      "label": "速度中断（把 i=3950 的 v 改为 0.20 m/s）",
+      "changed_record": "i=3950, rel=41.474380 s: v_mps 0.000000 -> 0.200000（仅此一条）",
+      "expected": "i=3950 被 linear_speed_over_limit 打断，清空计时；下一条重新起算，再满 2 s 才确认",
+      "actual": "confirm i=4142 rel=43.490161 s elapsed=2005.499 ms; n_confirms=1",
+      "pass": true
+    },
+    {
+      "scenario": "T04_sample_gap",
+      "label": "采样断档（删除 i=3950..3960 共 11 条）",
+      "changed_record": "删除 i=3950..3960 共 11 条记录；原 3949 -> 3961 间隔 126.1 ms",
+      "expected": "i=3961 与上一条合格记录间隔 > 50 ms -> gap_restart，从 3961 重新计满 2 s",
+      "actual": "confirm i=4152 rel=43.595140 s elapsed=2005.697 ms; n_confirms=1",
+      "pass": true
+    },
+    {
+      "scenario": "T05_two_far_records",
+      "label": "只有两条相隔很久的低速记录（i=3809 与 i=4000）",
+      "changed_record": "只保留 i=3809 和 i=4000 两条合格记录（其余全部删除）",
+      "expected": "不确认：两条间隔 2.006 s > 50 ms，第二条 gap_restart（elapsed=0）",
+      "actual": "no confirmation (n_confirms=0)",
+      "pass": true
+    },
+    {
+      "scenario": "T06_duplicate_stamp",
+      "label": "重复时间戳（i=3950 的记录重复一次）",
+      "changed_record": "在 i=3950 之后插入同 stamp_ns 的副本一条（stamp=1797392898141457249）",
+      "expected": "duplicate_timestamp -> 清空计时；下一条重新起算，再满 2 s 才确认",
+      "actual": "confirm i=4142 rel=43.490161 s elapsed=2005.499 ms; n_confirms=1",
+      "pass": true
+    },
+    {
+      "scenario": "T07_out_of_order",
+      "label": "倒序时间戳（在 i=3950 后插入 i=3930 的旧时间记录）",
+      "changed_record": "在 i=3950 之后插入 i=3930 的副本（stamp=1797392897931516763，早于当前 1797392898141457249）",
+      "expected": "timestamp_out_of_order -> 清空计时；下一条重新起算，再满 2 s 才确认",
+      "actual": "confirm i=4142 rel=43.490161 s elapsed=2005.499 ms; n_confirms=1",
+      "pass": true
+    },
+    {
+      "scenario": "T08_old_goal_success",
+      "label": "旧 goal 的成功结果迟到（新 goal 已派发）",
+      "changed_record": "i=4001 时刻派发新 goal W5-GOAL-0002；随后送入旧 goal W5-GOAL-0001 的 status=3",
+      "expected": "旧结果被 reject_result_other_goal 忽略；新 goal 的 success 仍为 False；0 次确认",
+      "actual": "no confirmation (n_confirms=0)",
+      "pass": true
+    },
+    {
+      "scenario": "T09_after_confirm_messages",
+      "label": "确认后继续来消息（真流确认后的 3666 条）",
+      "changed_record": "无改动；看 i>4000 的 3666 条合格样本是否会产生第二次确认",
+      "expected": "仍只有 1 次确认；之后全部 already_confirmed_ignored",
+      "actual": "confirm i=4000 rel=41.999333 s elapsed=2005.806 ms; n_confirms=1",
+      "pass": true
+    },
+    {
+      "scenario": "T10_creep_vs_stop",
+      "label": "持续低速缓行 vs 真正停稳（合成副本：i=3809..4100 的 v 改为 0.06 m/s）",
+      "changed_record": "i=3809..4100 共 292 条：v_mps 改为 0.06（其余字段不变）",
+      "expected": "缓行期间不得确认（线性速度超限）；缓行结束后从第一条恢复 v=0 的样本重新起算，再满 2 s 才确认",
+      "actual": "confirm i=4292 rel=45.064950 s elapsed=2005.668 ms; n_confirms=1",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+case_id,item,detail,pass,note
+W4-01,site.map_id,lab_a,True,Week4 课堂地图
+W4-02,bounds order,"{'xmin': -1.0, 'xmax': 4.5, 'ymin': -1.5, 'ymax': 3.5}",True,
+W4-03,waypoints.frame,map,True,
+W4-04,single point kept,1,True,
+W4-05,point in bounds,"(1.2, 0.8)",True,
+W4-06,yaw vs atan2(device-point),stored=33.69 calc=33.6901 diff=0.0001,True,
+W4-07,goal_preview.name,station_1,True,
+W4-08,goal_preview.frame_id,map,True,
+W4-09,goal_preview position,"{'x': 1.2, 'y': 0.8, 'z': 0.0}",True,
+W4-10,quaternion unit norm,1.000000000000,True,
+W4-11,"readback yaw = 2 atan2(z,w)",33.6900 deg,True,

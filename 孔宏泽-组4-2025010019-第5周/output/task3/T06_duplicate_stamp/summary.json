@@ -1,0 +1,15 @@
+{
+  "scenario": "T06_duplicate_stamp",
+  "label": "重复时间戳（i=3950 的记录重复一次）",
+  "changed_record": "在 i=3950 之后插入同 stamp_ns 的副本一条（stamp=1797392898141457249）",
+  "expected": "duplicate_timestamp -> 清空计时；下一条重新起算，再满 2 s 才确认",
+  "actual": "confirm i=4142 rel=43.490161 s elapsed=2005.499 ms; n_confirms=1",
+  "pass": true,
+  "n_confirms": 1,
+  "confirm_ns": 1797392900157237563,
+  "confirm_i": 4142,
+  "confirm_rel_s": 43.490161,
+  "elapsed_ms": 2005.499224,
+  "timer_start_ns": 1797392898151738339,
+  "duplicate_reason": "duplicate_timestamp"
+}

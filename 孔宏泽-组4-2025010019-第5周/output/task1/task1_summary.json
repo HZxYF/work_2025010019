@@ -1,0 +1,54 @@
+{
+  "week4_checks": {
+    "n": 11,
+    "fail": 0
+  },
+  "three_point_checks": {
+    "n": 14,
+    "fail": 0,
+    "points": [
+      [
+        "station_1",
+        1.2,
+        0.8,
+        33.69
+      ],
+      [
+        "station_2",
+        3.0,
+        1.0,
+        66.8
+      ],
+      [
+        "station_3",
+        0.2,
+        1.5,
+        14.83
+      ]
+    ]
+  },
+  "boundary_checks": {
+    "n": 17,
+    "fail": 0
+  },
+  "synthetic": {
+    "run_id": "CLS-RUN-01",
+    "goal_ids": [
+      "CLS-GOAL-0001",
+      "CLS-GOAL-0002",
+      "CLS-GOAL-0003"
+    ],
+    "points": [
+      "station_1",
+      "station_2",
+      "station_3"
+    ],
+    "n_confirms": 1,
+    "confirm_events": [
+      [
+        3.16,
+        "station_3"
+      ]
+    ]
+  }
+}

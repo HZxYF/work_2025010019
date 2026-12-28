@@ -1,0 +1,19 @@
+{
+  "name": "before_vmax_0.10",
+  "params": {
+    "dist_max_m": 0.35,
+    "v_stop_max_mps": 0.1,
+    "wz_stop_max_radps": 0.05,
+    "hold_s": 2.0,
+    "max_gap_s": 0.05,
+    "pose_ttl_s": 0.3
+  },
+  "n_confirms": 1,
+  "confirm_ns": 1797392898004450831,
+  "confirm_rel_s": 41.337374,
+  "confirm_i": 3937,
+  "elapsed_ms": 2004.693965,
+  "timer_start_ns": 1797392895999756866,
+  "timer_start_rel_s": 39.33268,
+  "timer_start_v_mps": 0.096
+}

@@ -1,0 +1,61 @@
+{
+  "run_id": "W5-RUN-01",
+  "goal_id": "W5-GOAL-0001",
+  "map_id": "p3_map",
+  "point_name": "week5_stop_01",
+  "target": {
+    "x": -5.322054696,
+    "y": 12.450762265,
+    "yaw_deg": 89.353505
+  },
+  "params": {
+    "dist_max_m": 0.35,
+    "v_stop_max_mps": 0.05,
+    "wz_stop_max_radps": 0.05,
+    "hold_s": 2.0,
+    "max_gap_s": 0.05,
+    "pose_ttl_s": 0.3
+  },
+  "dispatch_ns": 1797392856667076782,
+  "success_event_ns": 1797392891506135282,
+  "success_event_rel_s": 34.839059,
+  "success_event_source": "offline_field_record",
+  "success_event_basis": "first real odom sample whose composed map-frame position is within 0.35 m of the target (err=0.349067 m, v=0.165 m/s)",
+  "n_samples": 7667,
+  "n_confirms": 1,
+  "timer_start_i": 3809,
+  "timer_start_ns": 1797392896660603735,
+  "timer_start_rel_s": 39.993527,
+  "confirm_ns": 1797392898666409915,
+  "confirm_rel_s": 41.999333,
+  "confirm_elapsed_ms": 2005.80618,
+  "prev": {
+    "i": 3999,
+    "rel_s": 41.98828,
+    "stamp_ns": 1797392898655357006,
+    "elapsed_ms": 1994.753271,
+    "state": "ACCUMULATING",
+    "reason": "accepted_continuing"
+  },
+  "counts_by_reason": {
+    "no_verified_success": 3318,
+    "linear_speed_over_limit": 286,
+    "accepted_start": 8,
+    "accepted_continuing": 283,
+    "angular_speed_over_limit": 105,
+    "confirmed_once": 1,
+    "already_confirmed_ignored": 3666
+  },
+  "first_confirm_index": 4000,
+  "next_two_images_after_confirm": [
+    {
+      "stamp_ns": 1797392898691284323,
+      "rel_s": "42.024208"
+    },
+    {
+      "stamp_ns": 1797392898804455831,
+      "rel_s": "42.137379"
+    }
+  ],
+  "n_images_after_confirm": 382
+}

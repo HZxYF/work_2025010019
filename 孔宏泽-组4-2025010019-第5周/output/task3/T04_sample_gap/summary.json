@@ -1,0 +1,16 @@
+{
+  "scenario": "T04_sample_gap",
+  "label": "采样断档（删除 i=3950..3960 共 11 条）",
+  "changed_record": "删除 i=3950..3960 共 11 条记录；原 3949 -> 3961 间隔 126.1 ms",
+  "expected": "i=3961 与上一条合格记录间隔 > 50 ms -> gap_restart，从 3961 重新计满 2 s",
+  "actual": "confirm i=4152 rel=43.595140 s elapsed=2005.697 ms; n_confirms=1",
+  "pass": true,
+  "n_confirms": 1,
+  "confirm_ns": 1797392900262216858,
+  "confirm_i": 4152,
+  "confirm_rel_s": 43.59514,
+  "elapsed_ms": 2005.696635,
+  "timer_start_ns": 1797392898256520223,
+  "gap_restart_i": 3961,
+  "gap_ms": 126.111945
+}

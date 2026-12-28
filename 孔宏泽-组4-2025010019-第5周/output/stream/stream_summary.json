@@ -1,0 +1,181 @@
+{
+  "bag": {
+    "file": "week5_stop.bag",
+    "size_bytes": 417230621,
+    "start_ns": 1797392856667076782,
+    "end_ns": 1797392937158094356,
+    "duration_s": 80.491018,
+    "message_count": 18977
+  },
+  "topics": [
+    {
+      "topic": "/amcl_pose",
+      "msgtype": "geometry_msgs/msg/PoseWithCovarianceStamped",
+      "count": 30,
+      "callerid": "/amcl"
+    },
+    {
+      "topic": "/ascamera_hp60c_ln_1/rgb/image0",
+      "msgtype": "sensor_msgs/msg/Image",
+      "count": 798,
+      "callerid": "/ascamera_hp60c_ln_1"
+    },
+    {
+      "topic": "/odom",
+      "msgtype": "nav_msgs/msg/Odometry",
+      "count": 7667,
+      "callerid": "/yhs_can_control_node"
+    },
+    {
+      "topic": "/tf",
+      "msgtype": "tf2_msgs/msg/TFMessage",
+      "count": 7667,
+      "callerid": "/yhs_can_control_node"
+    },
+    {
+      "topic": "/tf",
+      "msgtype": "tf2_msgs/msg/TFMessage",
+      "count": 806,
+      "callerid": "/amcl"
+    },
+    {
+      "topic": "/tf",
+      "msgtype": "tf2_msgs/msg/TFMessage",
+      "count": 2006,
+      "callerid": "/base_link_to_laser"
+    },
+    {
+      "topic": "/tf_static",
+      "msgtype": "tf2_msgs/msg/TFMessage",
+      "count": 1,
+      "callerid": "/ul_link_to_base_link"
+    },
+    {
+      "topic": "/tf_static",
+      "msgtype": "tf2_msgs/msg/TFMessage",
+      "count": 1,
+      "callerid": "/imu_broadcaster"
+    },
+    {
+      "topic": "/tf_static",
+      "msgtype": "tf2_msgs/msg/TFMessage",
+      "count": 1,
+      "callerid": "/base_link_to_camera_1"
+    }
+  ],
+  "tf_pairs": {
+    "/base_link -> /laser_frame": 2006,
+    "map -> odom": 806,
+    "odom -> base_link": 7667
+  },
+  "odom": {
+    "count": 7667,
+    "first_stamp_ns": 1797392856671164724,
+    "last_stamp_ns": 1797392937157801675,
+    "first_rel_s": 0.004088,
+    "last_rel_s": 80.490725,
+    "dt": {
+      "min_ms": 6.929,
+      "median_ms": 10.492,
+      "p99_ms": 11.47,
+      "max_ms": 14.091
+    },
+    "frame_id": "odom",
+    "child_frame_id": "base_link",
+    "unit": "linear m/s, angular rad/s",
+    "max_v_mps": 0.254,
+    "max_wz_radps": 0.382382,
+    "monotonic": true
+  },
+  "map_odom": {
+    "count": 806,
+    "first_stamp_ns": 1797392857583182703,
+    "last_stamp_ns": 1797392938034256289,
+    "first_rel_s": 0.916106,
+    "last_rel_s": 81.36718,
+    "dt": {
+      "min_ms": 98.413,
+      "median_ms": 99.965,
+      "p99_ms": 101.084,
+      "max_ms": 101.315
+    },
+    "frame_id": "map",
+    "child_frame_id": "odom"
+  },
+  "amcl_pose": {
+    "count": 30,
+    "first_stamp_ns": 1797392844391597842,
+    "last_stamp_ns": 1797392925741949244,
+    "first_rel_s": -12.275479,
+    "last_rel_s": 69.074872,
+    "dt": {
+      "min_ms": 799.99,
+      "median_ms": 1199.082,
+      "p99_ms": 24784.015,
+      "max_ms": 24784.015
+    },
+    "frame_id": "map",
+    "note": "first stamp is 12.275 s earlier than the bag start (stale pose)",
+    "lag_ms_rel_bag": [
+      12275.5,
+      105.5,
+      107.2,
+      110.2,
+      112.7,
+      117.0,
+      105.1,
+      106.6,
+      109.5,
+      109.0,
+      110.8,
+      113.0,
+      108.7,
+      105.8,
+      110.2,
+      107.8,
+      106.3,
+      112.2,
+      112.0,
+      119.6,
+      107.6,
+      115.9,
+      121.0,
+      117.1,
+      116.4,
+      118.0,
+      110.6,
+      115.9,
+      109.7,
+      107.2
+    ]
+  },
+  "images": {
+    "count": 798,
+    "first_stamp_ns": 1797392856754395624,
+    "last_stamp_ns": 1797392937108430282,
+    "first_rel_s": 0.087319,
+    "last_rel_s": 80.441354,
+    "dt": {
+      "min_ms": 75.261,
+      "median_ms": 100.678,
+      "p99_ms": 118.452,
+      "max_ms": 124.599
+    },
+    "frame_id": "color0",
+    "width": 640,
+    "height": 480,
+    "encoding": "bgr8",
+    "step": 1920
+  },
+  "common_interval_odom_mapodom_image": {
+    "start_ns": 1797392857583182703,
+    "end_ns": 1797392937108430282,
+    "start_rel_s": 0.916106,
+    "end_rel_s": 80.441354,
+    "duration_s": 79.525248
+  },
+  "odom_vs_tf_odom_base": {
+    "matched_stamps": 7667,
+    "max_abs_diff_m": 0.0
+  }
+}

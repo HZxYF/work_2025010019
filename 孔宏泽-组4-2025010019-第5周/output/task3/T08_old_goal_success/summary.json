@@ -1,0 +1,16 @@
+{
+  "scenario": "T08_old_goal_success",
+  "label": "旧 goal 的成功结果迟到（新 goal 已派发）",
+  "changed_record": "i=4001 时刻派发新 goal W5-GOAL-0002；随后送入旧 goal W5-GOAL-0001 的 status=3",
+  "expected": "旧结果被 reject_result_other_goal 忽略；新 goal 的 success 仍为 False；0 次确认",
+  "actual": "no confirmation (n_confirms=0)",
+  "pass": true,
+  "n_confirms": 0,
+  "confirm_ns": null,
+  "confirm_i": null,
+  "confirm_rel_s": null,
+  "elapsed_ms": null,
+  "timer_start_ns": null,
+  "result_acceptance": "reject_result_other_goal",
+  "success_flag": false
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "T05_two_far_records",
+  "label": "只有两条相隔很久的低速记录（i=3809 与 i=4000）",
+  "changed_record": "只保留 i=3809 和 i=4000 两条合格记录（其余全部删除）",
+  "expected": "不确认：两条间隔 2.006 s > 50 ms，第二条 gap_restart（elapsed=0）",
+  "actual": "no confirmation (n_confirms=0)",
+  "pass": true,
+  "n_confirms": 0,
+  "confirm_ns": null,
+  "confirm_i": null,
+  "confirm_rel_s": null,
+  "elapsed_ms": null,
+  "timer_start_ns": null,
+  "second_reason": "gap_restart",
+  "second_elapsed_ms": 0.0
+}

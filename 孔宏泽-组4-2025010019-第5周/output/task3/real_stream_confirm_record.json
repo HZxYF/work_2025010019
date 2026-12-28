@@ -1,0 +1,25 @@
+{
+  "run_id": "W5-RUN-01",
+  "goal_id": "W5-GOAL-0001",
+  "map_id": "p3_map",
+  "point_name": "week5_stop_01",
+  "confirm_ns": 1797392898666409915,
+  "confirm_rel_s": 41.999333,
+  "event_source": "real_odom + real_tf_map_odom; success event = offline_field_record",
+  "success_event_ns": 1797392891506135282,
+  "success_event_source": "offline_field_record",
+  "timer_start_ns": 1797392896660603735,
+  "elapsed_ms": 2005.80618,
+  "rule": "Week6: in the same run and on the same clock, take two different raw images strictly later than confirm_ns",
+  "next_two_image_stamps": [
+    {
+      "stamp_ns": 1797392898691284323,
+      "rel_s": "42.024208"
+    },
+    {
+      "stamp_ns": 1797392898804455831,
+      "rel_s": "42.137379"
+    }
+  ],
+  "n_images_strictly_after_confirm": 382
+}

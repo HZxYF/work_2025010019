@@ -1,0 +1,15 @@
+{
+  "scenario": "T07_out_of_order",
+  "label": "倒序时间戳（在 i=3950 后插入 i=3930 的旧时间记录）",
+  "changed_record": "在 i=3950 之后插入 i=3930 的副本（stamp=1797392897931516763，早于当前 1797392898141457249）",
+  "expected": "timestamp_out_of_order -> 清空计时；下一条重新起算，再满 2 s 才确认",
+  "actual": "confirm i=4142 rel=43.490161 s elapsed=2005.499 ms; n_confirms=1",
+  "pass": true,
+  "n_confirms": 1,
+  "confirm_ns": 1797392900157237563,
+  "confirm_i": 4142,
+  "confirm_rel_s": 43.490161,
+  "elapsed_ms": 2005.499224,
+  "timer_start_ns": 1797392898151738339,
+  "out_of_order_reason": "timestamp_out_of_order"
+}

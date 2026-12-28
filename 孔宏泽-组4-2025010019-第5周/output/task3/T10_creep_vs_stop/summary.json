@@ -1,0 +1,22 @@
+{
+  "scenario": "T10_creep_vs_stop",
+  "label": "持续低速缓行 vs 真正停稳（合成副本：i=3809..4100 的 v 改为 0.06 m/s）",
+  "changed_record": "i=3809..4100 共 292 条：v_mps 改为 0.06（其余字段不变）",
+  "expected": "缓行期间不得确认（线性速度超限）；缓行结束后从第一条恢复 v=0 的样本重新起算，再满 2 s 才确认",
+  "actual": "confirm i=4292 rel=45.064950 s elapsed=2005.668 ms; n_confirms=1",
+  "pass": true,
+  "n_confirms": 1,
+  "confirm_ns": 1797392901732026564,
+  "confirm_i": 4292,
+  "confirm_rel_s": 45.06495,
+  "elapsed_ms": 2005.668166,
+  "timer_start_ns": 1797392899726358398,
+  "creep_n": 292,
+  "creep_first_rel_s": 39.993527,
+  "creep_last_rel_s": 43.049245,
+  "first_after_creep_i": 4101,
+  "first_after_creep_reason": "accepted_start",
+  "creep_reasons": [
+    "linear_speed_over_limit"
+  ]
+}

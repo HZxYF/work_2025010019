@@ -1,0 +1,15 @@
+{
+  "scenario": "T01_normal",
+  "label": "正常到达（真流，无改动）",
+  "changed_record": "无改动；success 事件 = 34.839059 s 的实测记录",
+  "expected": "恰 1 次确认：i=4000, rel=41.999333 s, elapsed=2.005806 s",
+  "actual": "confirm i=4000 rel=41.999333 s elapsed=2005.806 ms; n_confirms=1",
+  "pass": true,
+  "n_confirms": 1,
+  "confirm_ns": 1797392898666409915,
+  "confirm_i": 4000,
+  "confirm_rel_s": 41.999333,
+  "elapsed_ms": 2005.80618,
+  "timer_start_ns": 1797392896660603735,
+  "n_after_confirm_ignored": 3666
+}

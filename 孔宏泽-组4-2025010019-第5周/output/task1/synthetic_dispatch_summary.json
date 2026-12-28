@@ -1,0 +1,20 @@
+{
+  "run_id": "CLS-RUN-01",
+  "goal_ids": [
+    "CLS-GOAL-0001",
+    "CLS-GOAL-0002",
+    "CLS-GOAL-0003"
+  ],
+  "points": [
+    "station_1",
+    "station_2",
+    "station_3"
+  ],
+  "n_confirms": 1,
+  "confirm_events": [
+    [
+      3.16,
+      "station_3"
+    ]
+  ]
+}

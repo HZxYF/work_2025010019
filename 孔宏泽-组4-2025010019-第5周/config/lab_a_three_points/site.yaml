@@ -1,0 +1,9 @@
+map_id: lab_a
+bounds:
+  xmin: -1.0
+  xmax: 4.5
+  ymin: -1.5
+  ymax: 3.5
+device:
+  x: 3.6
+  y: 2.4

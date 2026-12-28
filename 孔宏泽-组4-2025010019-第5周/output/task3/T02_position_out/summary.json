@@ -1,0 +1,18 @@
+{
+  "scenario": "T02_position_out",
+  "label": "位置超差（把 i=3950 的 err 改为 0.36 m）",
+  "changed_record": "i=3950, rel=41.474380 s: err_m 0.074841 -> 0.360000（仅此一条）",
+  "expected": "i=3950 被 position_out_of_tolerance 打断，清空计时；下一条重新起算，再满 2 s 才确认",
+  "actual": "confirm i=4142 rel=43.490161 s elapsed=2005.499 ms; n_confirms=1",
+  "pass": true,
+  "n_confirms": 1,
+  "confirm_ns": 1797392900157237563,
+  "confirm_i": 4142,
+  "confirm_rel_s": 43.490161,
+  "elapsed_ms": 2005.499224,
+  "timer_start_ns": 1797392898151738339,
+  "rejected_i": 3950,
+  "rejected_reason": "position_out_of_tolerance",
+  "restart_i": 4142,
+  "restart_timer_start_ns": 1797392898151738339
+}

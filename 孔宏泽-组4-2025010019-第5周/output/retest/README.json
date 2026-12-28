@@ -1,0 +1,16 @@
+{
+  "single_variable": "v_stop_max_mps",
+  "before_value": 0.1,
+  "after_value": 0.05,
+  "what_is_identical": [
+    "stream",
+    "run_id",
+    "goal_id",
+    "dist_max_m 0.35",
+    "wz_stop_max 0.05",
+    "hold_s 2.0",
+    "max_gap_s 0.05",
+    "pose_ttl_s 0.30"
+  ],
+  "reason": "第一版把停稳线设成 0.10 m/s（约为正常速度 0.18-0.25 的一半）；实测减速段 v 在 0.05-0.10 m/s 还持续了约 0.5 s，0.10 会让计时从车还在动时就开始，提前确认。0.05 来自静止=0 的噪声和 0.05<v<=0.15 低速段的分布。"
+}

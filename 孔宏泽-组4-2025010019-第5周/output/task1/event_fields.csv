@@ -1,0 +1,22 @@
+group,field,type,unit,example,meaning
+target,map_id,str,-,p3_map,地图标识；必须与定位/当前地图一致
+target,target_name,str,-,week5_stop_01,点位/目标名（不是一次派发的 goal_id）
+target,frame_id,str,-,map,参考系；误差只在 map 系里算
+target,x_m / y_m,float,m,-5.322054696 / 12.450762265,现场目标坐标
+target,yaw_deg,float,deg,89.353505,目标朝向（仅保存，不参与本次平面距离）
+dispatch,run_id,str,-,W5-RUN-01,一次运行（一次派发会话）的编号
+dispatch,goal_id,str,-,W5-GOAL-0001,每次派发的新目标号；同一点位重新派发也换新号
+dispatch,dispatch_ns,int64,ns,1797392856667076782,派发时刻（本跑批用 bag 起点）
+result,status,int,-,3,actionlib GoalStatus；仅 3=SUCCEEDED 可置成功标志
+result,result_source,str,-,offline_field_record,成功事件的来源；手动录制包没有真实动作结果
+result,result_ns,int64,ns,1797392891506135282,结果事件时刻（须 >= dispatch_ns）
+sample,stamp_ns,int64,ns,1797392896660603735,odom 的 header.stamp，判定的唯一时钟
+sample,v_mps,float,m/s,0.0,"hypot(vx, vy)（本车 vy 恒 0）"
+sample,wz_radps,float,rad/s,0.0,abs(angular.z)
+sample,err_m,float,m,0.074841,当前定位与目标的平面距离误差
+sample,pose_age_ms,float,ms,7.667,stamp_ns - map->odom 的 header.stamp；<= 300 ms 有效
+judge,timer_start_ns,int64,ns,1797392896660603735,本次连续计时的起点（清零后为 None）
+judge,elapsed_ms,float,ms,2005.806,stamp_ns - timer_start_ns（连续计时累计时间）
+judge,state,enum,-,ACCUMULATING,WAIT_SUCCESS / ARMED / ACCUMULATING / CONFIRMED
+judge,reason,str,-,accepted_continuing,本条的判定原因（列表见 decision_log.csv）
+confirm,confirm_ns,int64,ns,1797392898666409915,唯一确认时刻；之后所有消息只记 already_confirmed_ignored

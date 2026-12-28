@@ -1,0 +1,15 @@
+FIRST TIME THE 2 s HOLD IS SATISFIED (real stream, final params)
+======================================================================
+run_id=W5-RUN-01 goal_id=W5-GOAL-0001 map_id=p3_map point=week5_stop_01
+offline success event stamp_ns = 1797392891506135282  (rel 34.839059 s, err 0.349067 m, v 0.165 m/s)
+
+timer_start: i=3809  stamp_ns=1797392896660603735  rel=39.993527 s  (first qualifying sample)
+confirm    : i=4000  stamp_ns=1797392898666409915  rel=41.999333 s
+
+difference = 1797392898666409915 - 1797392896660603735 = 2005806180 ns = 2.005806 s  (>= 2.000000 s)
+
+PREVIOUS record i=3999  stamp_ns=1797392898655357006  rel=41.988280 s  elapsed=1.994753 s  (< 2 s)
+CURRENT  record i=4000  stamp_ns=1797392898666409915  rel=41.999333 s  elapsed=2.005806 s  -> CONFIRMED
+
+v=0.000000 m/s, |wz|=0.000000 rad/s, err=0.074841 m, pose_age=7.667 ms at the confirm record
+next two image stamps strictly after confirm_ns: [{'stamp_ns': 1797392898691284323, 'rel_s': '42.024208'}, {'stamp_ns': 1797392898804455831, 'rel_s': '42.137379'}]
